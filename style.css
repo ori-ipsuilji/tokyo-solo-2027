@@ -23,14 +23,20 @@ main,.in{max-width:1120px;margin:auto;padding-inline:max(4vw,16px)}
 /* 일정 */
 .dh{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;padding:30px 0 12px}.dh h2{font-size:42px}.dh b{font-size:17px}
 .wl{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;background:var(--tile);padding:10px 14px;margin-bottom:16px;min-height:44px;text-decoration:none;color:var(--ink);font-size:15px}
-.row{display:grid;grid-template-columns:44px 1fr 24px;align-items:center;border-top:1px solid var(--line);padding:6px 0}
-.row:last-child{border-bottom:1px solid var(--line)}
-.row input,.todo input{width:24px;height:24px;margin:10px;accent-color:#0f5fa6;cursor:pointer}
-.row .o{display:block;padding:8px 6px;text-decoration:none;color:inherit}.row b{font-size:18px;display:block;line-height:1.4}.row small{font-size:14px;color:var(--sub);font-weight:400}.row .o>span{display:block;font-size:15px}
-.row .ic{color:var(--sub)}.row.done b{text-decoration:line-through;opacity:.6}
-.row .w{color:var(--red)}.k{display:inline-block;font-size:13px;font-weight:600;padding:0 9px;background:var(--tile);margin-right:6px}.k.bath{background:var(--deep);color:#fff}.k.tt{background:var(--shu);color:#fff}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.two .o+.o{border-left:3px double var(--line);padding-left:12px}
-.todo{background:var(--tile);padding:18px 18px 12px;margin-top:34px}.todo h2{font-size:25px}.todo li{display:grid;grid-template-columns:44px 1fr;align-items:center}.todo a{display:block;padding:7px 0;color:inherit;text-decoration:none}.todo span{display:block;font-size:14px;color:var(--sub)}
+.k{display:inline-block;font-size:13px;font-weight:600;padding:0 9px;background:var(--tile);margin-right:6px}.k.bath{background:var(--deep);color:#fff}.k.tt{background:var(--shu);color:#fff}
+.k{font-style:normal}.k.eat{background:var(--shu);color:#fff}.k.see{background:#17604b;color:#fff}
+.dh+p{margin-bottom:14px;max-width:40em}
+.tl{list-style:none;margin:0;padding:0}.tl li{position:relative;display:grid;grid-template-columns:54px 1fr;gap:0 30px}
+.tl li::before{content:"";position:absolute;left:67px;top:0;bottom:0;width:4px;background:var(--line)}
+.tl li:first-child::before{top:18px}.tl li:last-child::before{bottom:auto;height:22px}
+.tl time{font-weight:600;font-variant-numeric:tabular-nums;padding-top:13px;line-height:1.4}.tl time small{display:block;font-weight:400;font-size:14px;color:var(--sub)}
+.st::after{content:"";position:absolute;left:60px;top:16px;width:18px;height:18px;border-radius:50%;background:#17604b;border:3px solid var(--bg)}.st.bath::after{background:var(--deep)}.st.eat::after{background:var(--shu)}
+.st>div{padding:10px 0 16px}.st.bath>div{background:var(--tile);padding:10px 14px 14px;margin:4px 0}
+.st b{font-size:19px;line-height:1.4}.st .o{display:block;text-decoration:none;color:inherit}.st .o b{display:flex;justify-content:space-between;align-items:center;gap:8px}.st .o .ic{flex:none;color:var(--sub)}.st .o small{display:block;font-size:14px;color:var(--sub)}
+.st p{margin-top:5px;font-size:15px}.st .w{color:var(--red)}.or{display:block;font-style:normal;font-size:14px;color:var(--sub);margin:4px 0}
+.mp{display:inline-flex;align-items:center;min-height:44px;font-size:15px}
+.tl .mv{grid-template-columns:54px 1fr auto;align-items:center;min-height:48px;font-size:15px;color:var(--sub)}.mv::before{background:repeating-linear-gradient(var(--sub) 0 5px,transparent 5px 11px)!important}.mv time{padding:0!important;font-weight:400!important}.mv small{display:block;font-size:14px}.mv a{display:inline-flex;align-items:center;min-height:44px;margin-left:-18px}
+.todo{background:var(--tile);padding:18px 18px 12px;margin-top:34px}.todo h2{font-size:25px;margin-bottom:6px}.todo a{display:block;padding:8px 0;color:inherit;text-decoration:none;border-top:1px solid var(--line)}.todo span{display:block;font-size:14px;color:var(--sub)}
 /* 카드 */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:18px}
 .card{display:flex;flex-direction:column;border:1px solid var(--line);text-decoration:none;color:inherit}

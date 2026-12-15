@@ -1,7 +1,7 @@
 {
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}},keep=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
-const done=load('tokyo-solo-2027',{}),B=Object.assign({fx:8.2,amt:{},ext:[],todo:{}},load('tokyo-solo-2027-more',{}));
+const B=Object.assign({fx:8.2,amt:{},ext:[]},load('tokyo-solo-2027-more',{}));
 const saveB=()=>keep('tokyo-solo-2027-more',B);
 const yen=n=>Math.round(n).toLocaleString('ko-KR')+'엔';
 const I={plan:'M5 5h14v15H5zM5 10h14M9 3v4M15 3v4',sauna:'M8 3c-2 3 2 4 0 7M12 3c-2 3 2 4 0 7M16 3c-2 3 2 4 0 7M4 14h16M6 14l1 6h10l1-6',food:'M7 3v7a2 2 0 0 0 4 0V3M9 12v9M17 3c-2 1-3 4-3 7h3zv18',see:'M5 9h14l-1 11H6zM9 9V7a3 3 0 0 1 6 0v2',wx:'M7 18h10a4 4 0 0 0 0-8 6 6 0 0 0-11-1 4.500 4.500 0 0 0 1 9z',move:'M6 4h12v12H6zM6 10h12M9 20l1.500-4M15 20l-1.500-4',cost:'M12 12v8M8 13h8M8 16.500h8M7 4l5 8 5-8',go:'M9 5l7 7-7 7'};
@@ -10,7 +10,11 @@ const T=[['plan','일정'],['sauna','사우나'],['food','식당'],['see','구�
 const CN={bath:'사우나·목욕탕',eat:'식당',see:'구경·쇼핑'};
 const ids=d=>d.p.flat(),dayOf=id=>D.find(d=>ids(d).includes(id));
 const q=id=>P[id].q||P[id].ja,map=id=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q(id));
-const dir=(a,b)=>`https://www.google.com/maps/dir/?api=1&travelmode=transit${a?'&origin='+encodeURIComponent(q(a)):''}&destination=${encodeURIComponent(q(b))}`;
+const route2=(a,b,walk)=>`https://www.google.com/maps/dir/?api=1&travelmode=${walk?'walking':'transit'}${a?'&origin='+encodeURIComponent(a):''}&destination=${encodeURIComponent(b)}`,dir=(a,b)=>route2(a?q(a):'',q(b));
+/* 시간표에서 이동 앞뒤 장소를 찾아 길찾기를 만들어요 */
+const one=x=>[x.id].flat()[0],name=x=>x.id?P[one(x)].t:x.t,where=x=>x?x.id?q(one(x)):x.r||x.q:'';
+const leg=(d,i)=>{const x=d.s[i],p=d.s.slice(0,i).reverse().find(y=>!y.mv),n=d.s.slice(i+1).find(y=>!y.mv);return {x,from:x.from||(x.first?'':where(p)),to:x.to||(x.last?'':where(n)),fn:x.from?'':p?name(p):'숙소',tn:x.to?'':x.last?'숙소':n?name(n):''}};
+
 const jst=t=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo'}).format(t),tokyo=jst(Date.now()),isTrip=tokyo>='2027-01-10'&&tokyo<='2027-01-16';
 let tab='plan',day=isTrip?+tokyo.slice(8):10;const fil={};
 const tags=p=>p.cover?'<span class="k tt">타투 가리기</span>':'';
@@ -31,7 +35,12 @@ const loadWx=()=>{
   if(tab==='plan'||tab==='wx')draw()}).catch(()=>{})};
 
 /* 화면 */
-const item=id=>{const p=P[id];return `<a class="o" href="#${tab}/${id}"><b>${p.t}${p.s?` <small>${p.s}</small>`:''}</b><div><span class="k ${p.c}">${p.c==='bath'?'온욕':p.c==='eat'?'식사':p.g}</span>${tags(p)}</div><span>${[p.h,p.dur&&'머무는 시간 '+p.dur].filter(Boolean).join(' · ')}</span>${p.warn?`<span class="w">${p.warn}</span>`:''}</a>`};
+const item=(d,x,i)=>{
+ const now=isNow(d,x);
+ if(x.mv){const l=leg(d,i);return `<li class="mv"><time>${x.a}</time><div><span>${x.mv}</span>${x.x?`<small>${x.x}</small>`:''}</div>${l.to?`<a target="_blank" rel="noopener" aria-label="${x.mv} 길찾기" href="${route2(l.from,l.to,/^(걸어서|같은)/.test(x.mv))}">길찾기</a>`:''}</li>`}
+ const a=x.id?[x.id].flat():[],c=x.id?P[a[0]].c:x.k==='식사'?'eat':'see',k=x.id?(c==='bath'?'온욕':c==='eat'?'식사':P[a[0]].g):x.k,tag=`<span class="k ${c}">${k}</span>`;
+ return `<li class="st ${c}"><time>${x.a}${x.b?`<small>${x.b}</small>`:''}</time><div>${now?'<span class="k tt">지금</span>':''}${a.length?a.map((y,j)=>`<a class="o" href="#${tab}/${y}"><b>${P[y].t}${ic('go')}</b>${P[y].s?`<small>${P[y].s}</small>`:''}</a>`).join('<i class="or">또는</i>'):`<b>${x.t}</b>`}<p>${tag}${a.length?tags(P[a[0]]):''}${x.x}</p>${a.length===1&&P[a[0]].warn?`<p class="w">${P[a[0]].warn}</p>`:''}${a.length?'':`<a class="mp" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x.q)}">지도에서 보기</a>`}</div></li>`};
+const isNow=(d,x)=>{if(!x.b||tokyo!=='2027-01-'+d.n)return false;const t=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Tokyo',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(Date.now());return t>=x.a&&(t<x.b||x.b<x.a)};
 const list=(c,h,s,fs)=>{
  const f=fil[tab]||'',hit=(id,p)=>!f||(f==='ok'?p.ok:f==='cover'?p.cover:f==='am'?/^0[689]:/.test(p.h||'')||id==='matsumotoyu':p.g===f);
  const L=D.flatMap(d=>ids(d).filter(id=>P[id].c===c&&hit(id,P[id])).map(id=>[d,id,P[id]]));
@@ -39,14 +48,14 @@ const list=(c,h,s,fs)=>{
 const amt=id=>id in B.amt?B.amt[id]:P[id].y;
 const V={
 plan(){const d=D.find(x=>x.n===day),w=wxOf(d.n,d.c[0]);
- return dayTabs()+`<div class="dh"><h2>1/${d.n} ${d.w}</h2><b>${d.a}</b></div><a class="wl" href="#wx"><b>${CITY[d.c[0]][0]} ${w.b}</b><span>${w.s}</span></a><ul>${d.p.map((x,i)=>{const k=d.n+'-'+i,a=[x].flat();return `<li class="row${done[k]?' done':''}"><input type="checkbox" data-done="${k}" id="c${k}" aria-label="${a.map(y=>P[y].t).join(' 또는 ')} 다녀옴" ${done[k]?'checked':''}><div class="${a[1]?'two':''}">${a.map(item).join('')}</div>${ic('go')}</li>`}).join('')}</ul>
- <section class="todo"><h2>떠나기 전에</h2><ul>${TODO.map(([id,t,s])=>`<li><input type="checkbox" id="t${id}" data-todo="${id}" aria-label="${t}" ${B.todo[id]?'checked':''}><a href="#plan/${id}"><b>${t}</b><span>${s}</span></a></li>`).join('')}</ul></section>`},
+ return dayTabs()+`<div class="dh"><h2>1/${d.n} ${d.w}</h2><b>${d.a}</b></div><p>${d.l}</p><a class="wl" href="#wx"><b>${CITY[d.c[0]][0]} ${w.b}</b><span>${w.s}</span></a><ol class="tl">${d.s.map((x,i)=>item(d,x,i)).join('')}</ol><p class="note">이동시간은 구글 지도 조회값에 여유를 더한 계획값이에요. 숙소를 오가는 시간은 도쿄 시내 기준 어림값이에요.</p>
+ <section class="todo"><h2>떠나기 전에</h2><ul>${TODO.map(([id,t,s])=>`<li><a href="#plan/${id}"><b>${t}</b><span>${s}</span></a></li>`).join('')}</ul></section>`},
 sauna:()=>list('bath','사우나·목욕탕','여성 쪽 시설을 기준으로 정리했어요. 누르면 사우나실과 냉탕, 주의할 점이 나와요.',[['','전체'],['am','아침부터'],['ok','타투 가능'],['cover','타투 가리기']]),
 food:()=>list('eat','식당','누르면 메뉴와 예산, 주의할 점이 나와요.',[['','전체'],...[...new Set(Object.values(P).filter(p=>p.c==='eat').map(p=>p.g))].map(g=>[g,g])]),
 see:()=>list('see','구경·쇼핑','전시와 산책, 들를 가게예요.',[['','전체'],['전시','전시'],['산책','산책'],['쇼핑','쇼핑']]),
 wx:()=>`<header class="vh"><h1>날씨</h1><p>예년에는 낮 10° 안팎, 아침 0° 안팎이었어요. 2주 안으로 다가온 날짜는 실제 예보로 자동으로 바뀌어요.</p></header><ul class="wx">${D.map(d=>`<li><div class="d">1/${d.n} ${d.w}</div><div><div class="ct">${d.c.map(c=>{const w=wxOf(d.n,c);return `<div>${CITY[c][0]}<b>${w.b}</b><span>${w.s}</span></div>`}).join('')}</div><p>${d.wx}</p></div></li>`).join('')}</ul><h2 class="h2">해 뜨고 지는 시각</h2><p>일주일 내내 06:50쯤 뜨고 16:50쯤 져요. 바다와 벚꽃은 이 시각에 맞추면 좋아요.</p><div class="act"><a class="btn" target="_blank" rel="noopener" href="https://www.jma.go.jp/bosai/forecast/">일본 기상청 예보</a></div><p class="note">낮 최고와 아침 최저 순서예요. 예년 평균은 2017~2026년 1월 10일~16일 기록으로 계산했어요. 자료: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></p>`,
-move(){const d=D.find(x=>x.n===day),a0=ids(d)[0];
- return dayTabs()+`<div class="dh"><h2>1/${d.n} ${d.w} 이동</h2><b>${d.a}</b></div><p>누르면 구글 지도의 대중교통 길찾기가 열려요. 걸리는 시간은 출발할 때 확인하세요.</p><h2 class="h2">첫 장소로</h2><div class="leg"><div><b>${P[a0].t}</b><span>${P[a0].st}</span></div><a class="btn s" target="_blank" rel="noopener" href="${dir('',a0)}">지금 위치에서</a></div>${d.p[1]?'<h2 class="h2">다음 장소로</h2>':''}${d.p.slice(1).map((x,i)=>{const a=[d.p[i]].flat()[0];return [x].flat().map(b=>`<div class="leg"><div><b>${P[a].t} → ${P[b].t}</b><span>${P[b].st}</span></div><a class="btn" target="_blank" rel="noopener" aria-label="${P[a].t}에서 ${P[b].t} 길찾기" href="${dir(a,b)}">길찾기</a></div>`).join('')}).join('')}<p class="note">메모에 적은 순서대로 이었어요.</p>`},
+move(){const d=D.find(x=>x.n===day),L=d.s.map((x,i)=>x.mv?leg(d,i):0).filter(Boolean);
+ return dayTabs()+`<div class="dh"><h2>1/${d.n} ${d.w} 이동</h2><b>${d.a}</b></div><p>누르면 구글 지도 길찾기가 열려요. 출발할 때 실제 열차 시각을 확인하세요.</p><div style="margin-top:16px">${L.map(l=>`<div class="leg"><div><b>${l.x.a} ${l.fn&&l.tn?l.fn+' → '+l.tn:l.x.mv}</b>${l.fn&&l.tn?`<span>${l.x.mv}</span>`:''}</div>${l.to?`<a class="btn" target="_blank" rel="noopener" aria-label="${l.x.mv} 길찾기" href="${route2(l.from,l.to,/^(걸어서|같은)/.test(l.x.mv))}">길찾기</a>`:''}</div>`).join('')}</div>`},
 cost:()=>`<header class="vh"><h1>경비</h1><p>금액은 바로 고칠 수 있고 이 기기에만 저장돼요. 빈칸은 아직 정하지 못한 금액이에요.</p></header><div class="tot" id="tot"></div>${D.map(d=>`<h2 class="h2">1/${d.n} ${d.w}</h2>${d.p.map(x=>{const a=[x].flat(),p=P[a[0]];return p.y===undefined?'':`<label class="mny"><span>${a.map(y=>P[y].t).join(' 또는 ')}<small>${p.fee||'금액 미정'}${p.from==='web'?' · 조사한 값':''}</small></span><input class="f" id="m${a[0]}" type="number" inputmode="numeric" min="0" data-amt="${a[0]}" value="${amt(a[0])??''}"><i>엔</i></label>`}).join('')}`).join('')}
  <h2 class="h2">직접 추가</h2>${B.ext.map((e,i)=>`<div class="mny"><span>${esc(e[0])}</span><b>${yen(+e[1]||0)}</b><button class="x" data-del="${i}" aria-label="${esc(e[0])} 삭제">삭제</button></div>`).join('')}<form class="add"><input class="f" id="en" aria-label="항목" placeholder="교통비, 숙소" required><input class="f" id="ey" aria-label="금액(엔)" type="number" inputmode="numeric" min="0" placeholder="엔" required><button class="btn s">추가</button></form>
  <h2 class="h2">환율</h2><label class="mny"><span>100엔에 몇 원<small>계획용 환율이에요. 실제 환율로 바꿔 쓰세요.</small></span><input class="f" id="fx" type="number" inputmode="decimal" min="1" step="any" value="${+(B.fx*100).toFixed(2)}"><i>원</i></label>`
@@ -73,7 +82,6 @@ $('#app').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
  if(s.day){day=+s.day;const y=$('.days').getBoundingClientRect().top<=70;draw();if(y)$('#app').scrollIntoView();$(`[data-day="${day}"]`).focus({preventScroll:true})}
  else if(s.fil!=null){fil[tab]=s.fil;draw()}
  else if(s.del){B.ext.splice(+s.del,1);saveB();draw()}});
-$('#app').addEventListener('change',e=>{const s=e.target.dataset;if(s.done){done[s.done]=e.target.checked;keep('tokyo-solo-2027',done);e.target.closest('li').classList.toggle('done',e.target.checked)}else if(s.todo){B.todo[s.todo]=e.target.checked;saveB()}});
 $('#app').addEventListener('input',e=>{const t=e.target;if(t.dataset.amt){B.amt[t.dataset.amt]=t.value===''?null:Math.max(0,+t.value);saveB();total()}else if(t.id==='fx'&&+t.value>0){B.fx=+t.value/100;saveB();total()}});
 $('#app').addEventListener('submit',e=>{e.preventDefault();const n=$('#en').value.trim();if(!n)return;B.ext.push([n,+$('#ey').value]);saveB();draw();$('#en').focus()});
 route();loadWx();
