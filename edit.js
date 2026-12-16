@@ -88,7 +88,7 @@ const addOwn=(t,c)=>{const id='c'+rid();E.own[id]={t:t.trim().slice(0,40),c};ret
 const addTo=(n,id,after,go)=>E.add.push({k:`${n}:+${rid()}`,id,after,go:go?1:0});
 /* 장소가 들어갈 자리: 바꿔 고르는 자리(pick)이거나 뒤에 끼워 넣는 자리(add) */
 const slotFor=(id,n)=>{
- if(P[id].am&&n>10&&n<16)return {n,k:n+':start'};
+ if(P[id].am&&n>11&&n<16)return {n,k:n+':start'};
  for(const d of BASE)for(const x of d.s){if(x.mv)continue;if(opts(x).includes(id))return {n:d.n,x,k:keyOf(d.n,x),pick:1};if((x.g||[]).includes(id))return {n:d.n,x,k:keyOf(d.n,x),go:1}}
  return null};
 const pack=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
