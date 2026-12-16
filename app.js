@@ -17,7 +17,7 @@ const leg=(d,i)=>{const x=d.s[i],p=d.s.slice(0,i).reverse().find(y=>!y.mv),n=d.s
 
 const jst=t=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo'}).format(t),tokyo=jst(Date.now()),isTrip=tokyo>='2027-01-10'&&tokyo<='2027-01-16';
 let tab='plan',day=isTrip?+tokyo.slice(8):10;const fil={};
-const tags=p=>p.cover?'<span class="k tt">타투 가리기</span>':'';
+const tags=p=>p.cover?'<span class="k tt">타투 크기 제한</span>':p.ok?`<span class="k to">${p.tn||'타투 가능'}</span>`:p.ask?'<span class="k">타투 확인 필요</span>':'';
 /* 고르기 버튼 */
 const actBtn=(id,s)=>{
  s=s||slotFor(id,day);if(!s)return '';
@@ -54,14 +54,14 @@ const item=(d,x,i)=>{
 const isNow=(d,x)=>{if(!x.b||tokyo!=='2027-01-'+d.n)return false;const t=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Tokyo',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(Date.now());return t>=x.a&&(t<x.b||x.b<x.a)};
 const card=([d,id,p,s])=>`<article class="card${s||p.rec||p.own?' ck':''}${inPlan(id)?' sel':''}"><a href="#${tab}/${id}"><div class="nor ${p.c}${p.rec?' rec':''}" aria-hidden="true"><span lang="ja">${p.ja}</span></div><div class="cb"><p class="m">${d?`1/${d.n} ${d.w} · `:''}${p.st}</p><h2>${p.t}${p.s?` <small>${p.s}</small>`:''}</h2>${tags(p)}${p.lk?`<span class="k">취향 · ${p.lk}</span>`:p.c==='eat'&&!p.rec&&!p.own?'<span class="k eat">먹고 싶던 곳</span>':''}<p>${p.d}</p><dl class="kv">${[['시간',p.h],['요금',p.fee],[p.c==='eat'?'메뉴':'구성',p.c==='bath'?(p.rooms||[]).slice(0,3).map(r=>r[0]).join(', '):p.c==='eat'&&id!=='iseebi'&&p.menu?p.menu[0]:'']].filter(x=>x[1]).map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}</dl></div></a>${s||p.rec||p.own?`<div class="ca">${actBtn(id,s)}</div>`:''}</article>`;
 const list=(c,h,s,fs)=>{
- const f=fil[tab]||'',hit=(id,p)=>!f||(f==='ok'?p.ok:f==='cover'?p.cover:f==='am'?/^0[689]:/.test(p.h||'')||id==='matsumotoyu':p.g===f);
+ const f=fil[tab]||'',hit=(id,p)=>!f||(f==='ok'?p.ok:f==='cover'?p.cover:f==='ask'?p.ask:f==='am'?/^0[689]:/.test(p.h||'')||id==='matsumotoyu':p.g===f);
  const more=Object.keys(P).filter(id=>P[id].rec&&P[id].c===c&&!inPlan(id)),L=D.flatMap(d=>[...ids(d),...more.filter(id=>P[id].dn===d.n)].filter(id=>P[id].c===c&&hit(id,P[id])).map(id=>[d,id,P[id]]));
  return `<header class="vh"><h1>${h}</h1><p>${s}</p></header>${chips(fs)}<div class="grid">${L.map(card).join('')}</div>`};
 const amt=id=>id in B.amt?B.amt[id]:P[id].y;
 const V={
 plan(){const d=D.find(x=>x.n===day),w=wxOf(d.n,d.c[0]);
  return dayTabs()+`<div class="dh"><h2>1/${d.n} ${d.w}</h2><b>${d.a}</b></div><p>${d.l}</p><a class="wl" href="#wx"><b>${CITY[d.c[0]][0]} ${w.b}</b><span>${w.s}</span></a><ol class="tl">${d.s.map((x,i)=>item(d,x,i)).join('')}</ol>${d.off.length?`<div class="offs"><h2>뺀 일정</h2>${d.off.map(o=>`<div><span>${o.t}</span><button class="pk" data-do="back" data-k="${htm(o.k)}" aria-label="${o.t} 다시 넣기">다시 넣기</button></div>`).join('')}</div>`:''}<div class="act"><button class="btn s" data-do="new">일정 추가</button>${touched(d.n)?'<button class="btn" data-do="reset">이날 처음대로</button>':''}<button class="btn" data-do="share">다른 기기로 옮기기</button></div><p class="note">‘수정’에서 시각과 머무는 시간, 장소를 바꾸면 뒤 일정이 함께 움직여요. 바꾼 내용은 이 기기에만 저장돼요.</p><p class="note">이동시간은 구글 지도 조회값에 여유를 더한 계획값이에요. 숙소를 오가는 시간은 하마마쓰초역 기준이에요.</p>`},
-sauna:()=>list('bath','사우나·목욕탕','여성 쪽 시설을 기준으로 정리했어요. 누르면 사우나실과 냉탕, 주의할 점이 나와요.',[['','전체'],['am','아침부터'],['ok','타투 가능'],['cover','타투 가리기']]),
+sauna:()=>list('bath','사우나·목욕탕','여성 쪽 시설을 기준으로 정리했어요. 누르면 사우나실과 냉탕, 주의할 점이 나와요.',[['','전체'],['am','아침부터'],['ok','타투 가능'],['cover','타투 크기 제한'],['ask','타투 확인 필요']]),
 food(){const d=D.find(x=>x.n===day),b=BASE.find(x=>x.n===day),M=b.s.filter(x=>!x.mv&&isMeal(x)),G=b.s.flatMap(x=>x.g||[]).filter(id=>P[id].c==='eat'),am=Object.keys(P).filter(id=>P[id].am&&day>11&&day<16),more=d.s.filter(x=>x.plus&&P[x.id].own&&P[x.id].c==='eat').map(x=>x.id);
  const sec=(h,s,L)=>`<section class="ms"><h2 class="h2">${h}</h2>${s?`<p class="sub">${s}</p>`:''}<div class="grid">${L.map(card).join('')}</div></section>`;
  return dayTabs()+`<div class="dh"><h2>1/${d.n} ${d.w} 식당</h2><b>${d.a}</b></div><p>${M.length?'끼니마다 한 곳을 고르면 일정에 바로 들어가요.':'이날은 정해 둔 끼니가 없어요. 아래에서 넣고 싶은 곳을 고르세요.'}${b.fd?' '+b.fd:''}</p>${M.map(x=>{

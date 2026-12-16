@@ -69,6 +69,7 @@ const make=d0=>{
    if(w!=null){if(w-t>=20)y.idle=w-t;
     if(t>w){if(E.at[y.key]||y.k==='만남')y.warn.push(`정한 시각보다 ${t-w}분 늦어요`);else if(t-w>=10)y.late=t-w}
     t=Math.max(t,w)}
+   if(y.sun&&t>1000)y.warn.push('해가 16:51에 져요. 앞 일정을 줄여 16:30까지는 와야 해요');
    if(y.id){const p=P[[y.id].flat()[0]];if(shut_(p,t,t+len(y)))y.warn.push(`영업시간(${p.h})과 맞지 않아요`)}}
   if(y.last&&t>=1430)y.x='나오는 시각이 늦어요. 막차를 확인하고, 앞 일정을 조금 줄이는 게 좋아요.';
   y.a=hm(t);t+=len(y);y.b=!y.mv&&!len(y)?'':hm(t)});

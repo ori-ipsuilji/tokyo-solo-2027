@@ -23,7 +23,7 @@ main,.in{max-width:1120px;margin:auto;padding-inline:max(4vw,16px)}
 /* 일정 */
 .dh{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;padding:30px 0 12px}.dh h2{font-size:42px}.dh b{font-size:17px}
 .wl{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;background:var(--tile);padding:10px 14px;margin-bottom:16px;min-height:44px;text-decoration:none;color:var(--ink);font-size:15px}
-.k{display:inline-block;font-size:13px;font-weight:600;padding:0 9px;background:var(--tile);margin-right:6px}.k.bath{background:var(--deep);color:#fff}.k.tt{background:var(--shu);color:#fff}
+.k{display:inline-block;font-size:13px;font-weight:600;padding:0 9px;background:var(--tile);margin-right:6px}.k.bath{background:var(--deep);color:#fff}.k.tt{background:var(--shu);color:#fff}.k.to{background:#dff0e6;color:#17604b}
 .k{font-style:normal}.k.eat{background:var(--shu);color:#fff}.k.see{background:#17604b;color:#fff}
 .dh+p{margin-bottom:14px;max-width:40em}
 .tl{list-style:none;margin:0;padding:0}.tl li{position:relative;display:grid;grid-template-columns:54px 1fr;gap:0 30px}
