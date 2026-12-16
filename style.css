@@ -37,6 +37,9 @@ main,.in{max-width:1120px;margin:auto;padding-inline:max(4vw,16px)}
 .mp{display:inline-flex;align-items:center;min-height:44px;font-size:15px}
 .tl .mv{grid-template-columns:54px 1fr auto;align-items:center;min-height:48px;font-size:15px;color:var(--sub)}.mv::before{background:repeating-linear-gradient(var(--sub) 0 5px,transparent 5px 11px)!important}.mv time{padding:0!important;font-weight:400!important}.mv small{display:block;font-size:14px}.mv a{display:inline-flex;align-items:center;min-height:44px;margin-left:-18px}
 .todo{background:var(--tile);padding:18px 18px 12px;margin-top:34px}.todo h2{font-size:25px;margin-bottom:6px}.todo a{display:block;padding:8px 0;color:inherit;text-decoration:none;border-top:1px solid var(--line)}.todo span{display:block;font-size:14px;color:var(--sub)}
+.sr{padding:8px 0;border-top:1px solid var(--line)}
+.rc{margin-top:8px}.rc>span{font-size:14px;color:var(--sub)}.rc a{display:block;padding:8px 12px;margin-top:6px;border:1px solid var(--line);border-left:4px solid var(--shu);color:inherit;text-decoration:none;min-height:44px;background:var(--bg)}.rc b{font-size:16px}.rc small{display:block;font-size:14px;color:var(--sub)}
+.nor.eat.rec{background:#8a4b12}
 /* 카드 */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:18px}
 .card{display:flex;flex-direction:column;border:1px solid var(--line);text-decoration:none;color:inherit}
