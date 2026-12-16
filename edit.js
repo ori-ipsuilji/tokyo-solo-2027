@@ -4,7 +4,7 @@ const BASE=D.slice();
 const min=t=>+t.slice(0,2)*60+ +t.slice(3),hm=m=>{m=(m%1440+1440)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
 const span=x=>x.b?(min(x.b)-min(x.a)+1440)%1440:0;
 const htm=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const keyOf=(n,x)=>n+':'+([x.id].flat()[0]||x.t);
+const keyOf=(n,x)=>n+':'+(x.ky||[x.id].flat()[0]||x.t);
 const opts=x=>[...(x.id?[x.id].flat():[]),...(x.f||[])];
 const isMeal=x=>x.id?P[[x.id].flat()[0]].c==='eat':x.k==='식사';
 const fixed=x=>/^(도착|만남)$/.test(x.k||'')||!!x.fix;
@@ -46,7 +46,7 @@ const make=d0=>{
    if(v&&P[v]){
     y.id=v;y.got=1;y.lab=x.t||'';delete y.t;if(x.id&&![x.id].flat().includes(v))y.x='';
     const al=(x.alt||{})[v],pre=out[out.length-1];
-    if(al){if(pre&&pre.mv){pre.mv=al[0];pre.m=al[1];delete pre.x}next=[al[2],al[3]];y.plan=min(al[4])}}
+    if(al){if(pre&&pre.mv){pre.mv=al[0];pre.m=al[1];delete pre.x}next=[al[2],al[3]];y.plan=min(al[4]);if(al[5])y.len=al[5]}}
    out.push(y)}
   adds(k)});
  /* 뺀 일정의 앞뒤 이동을 하나로 이어요 */
@@ -88,8 +88,9 @@ const addOwn=(t,c)=>{const id='c'+rid();E.own[id]={t:t.trim().slice(0,40),c};ret
 const addTo=(n,id,after,go)=>E.add.push({k:`${n}:+${rid()}`,id,after,go:go?1:0});
 /* 장소가 들어갈 자리: 바꿔 고르는 자리(pick)이거나 뒤에 끼워 넣는 자리(add) */
 const slotFor=(id,n)=>{
+ if(P[id].am&&n>10&&n<16)return {n,k:n+':start'};
  for(const d of BASE)for(const x of d.s){if(x.mv)continue;if(opts(x).includes(id))return {n:d.n,x,k:keyOf(d.n,x),pick:1};if((x.g||[]).includes(id))return {n:d.n,x,k:keyOf(d.n,x),go:1}}
- return P[id].am&&n>10&&n<16?{n,k:n+':start'}:null};
+ return null};
 const pack=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const unpack=s=>JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/')))));
 try{E=clean(JSON.parse(localStorage.getItem(EK)))}catch{E=blank()}
