@@ -206,5 +206,10 @@ $('#app').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
  else if(s.del){B.ext.splice(+s.del,1);saveB();draw()}});
 $('#app').addEventListener('input',e=>{const t=e.target;if(t.dataset.amt){B.amt[t.dataset.amt]=t.value===''?null:Math.max(0,+t.value);saveB();total()}else if(t.id==='fx'&&+t.value>0){B.fx=+t.value/100;saveB();total()}});
 $('#app').addEventListener('submit',e=>{e.preventDefault();const n=$('#en').value.trim();if(!n)return;B.ext.push([n,+$('#ey').value]);saveB();draw();$('#en').focus()});
+/* 낮밤 바꾸기: 고른 값은 이 기기에 기억해요. 고르기 전에는 기기 설정을 따라요 */
+const TK='tokyo-solo-2027-theme',html=document.documentElement;
+const paint=t=>{html.dataset.theme=t;$('#theme').setAttribute('aria-label',t==='dark'?'낮 화면으로 바꾸기':'밤 화면으로 바꾸기');$('meta[name=theme-color]').content=t==='dark'?'#17140f':'#fbf6ea'};
+$('#theme').addEventListener('click',()=>{const t=html.dataset.theme==='dark'?'light':'dark';html.classList.add('tswap');paint(t);keep(TK,t);setTimeout(()=>html.classList.remove('tswap'),450)});
+paint(html.dataset.theme==='dark'?'dark':'light');
 route();loadWx();
 }

@@ -2,7 +2,8 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="theme-color" content="#17140f">
+<meta name="theme-color" content="#fbf6ea">
+<script>try{var s=localStorage.getItem("tokyo-solo-2027-theme"),t=s?JSON.parse(s):(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="light"}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>도쿄 혼자 목욕 여행</title>
 <meta name="description" content="2027년 1월 10일부터 16일까지, 도쿄·아타미·가마쿠라 일정, 사우나, 식당, 날씨, 이동, 경비">
@@ -10,43 +11,33 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2317140f'/><text x='32' y='46' font-size='38' text-anchor='middle'>🐥</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Nanum+Pen+Script&family=Gowun+Dodum&family=M+PLUS+Rounded+1c:wght@800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=25">
+<link rel="stylesheet" href="style.css?v=26">
 </head>
 <body>
 <div id="bar" hidden></div>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="duck" viewBox="0 0 120 120">
-<ellipse cx="62" cy="92" rx="40" ry="24" fill="#f5b823"/><ellipse cx="60" cy="88" rx="38" ry="23" fill="#ffd84d"/>
-<path d="M88 84q14-10 18-2q-4 10-18 10z" fill="#f5b823"/>
-<circle cx="56" cy="56" r="30" fill="#ffd84d"/><ellipse cx="48" cy="66" rx="7" ry="4.5" fill="#ff9e8a" opacity=".55"/><ellipse cx="74" cy="66" rx="6" ry="4" fill="#ff9e8a" opacity=".55"/>
-<ellipse cx="51" cy="57" rx="3.4" ry="4.4" fill="#2b2118"/><ellipse cx="69" cy="57" rx="3.2" ry="4.2" fill="#2b2118"/><circle cx="52.2" cy="55.4" r="1.2" fill="#fff"/><circle cx="70" cy="55.4" r="1.1" fill="#fff"/>
-<path d="M54 64q6-3 12 0q-1 5-6 6q-5-1-6-6z" fill="#ff8a3d"/>
-<path d="M24 48q2-26 32-28q30 0 34 26q-34-8-66 2z" fill="#fffaf0"/><path d="M24 48q34-12 66-2l1 6q-34-9-68 2z" fill="#e9e2d2"/>
-<g stroke="#e3dccb" stroke-width="2" stroke-linecap="round"><path d="M36 30q-2 8-1 14M48 24q-2 10-1 18M60 22v19M72 24q2 9 1 17M82 31q2 7 2 12"/></g>
-<circle cx="57" cy="19" r="7" fill="#fffaf0"/><path d="M52 17q5-4 10 0" stroke="#e3dccb" stroke-width="2" fill="none"/>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="duck" viewBox="0 0 120 100">
+<path d="M8 40c6 4 12 6 18 8" stroke="#f5b823" stroke-width="10" stroke-linecap="round" fill="none"/>
+<path d="M12 64c0-14 12-22 30-22h22c-7-5-10-12-9-20 2-12 13-20 26-19 13 1 22 11 22 23 0 7-3 13-8 17 8 4 13 10 13 19 0 16-18 28-50 28H40C22 90 12 80 12 64z" fill="#ffd23f"/>
+<path d="M30 62c10-10 30-10 42 0-8 12-30 14-42 0z" fill="#f5b823"/>
+<path d="M104 26c8-2 14 0 15 4-2 5-8 8-17 7z" fill="#ff8a3d"/><path d="M103 34c6 1 11 0 14-2" stroke="#e46a1f" stroke-width="2" fill="none" stroke-linecap="round"/>
+<circle cx="88" cy="22" r="4.6" fill="#2b2118"/><circle cx="89.6" cy="20.4" r="1.5" fill="#fff"/>
+<ellipse cx="78" cy="14" rx="7" ry="3.5" fill="#fff" opacity=".55" transform="rotate(-25 78 14)"/>
 </symbol></svg>
+<div id="deco" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<button id="theme" type="button" aria-label="밤 화면으로 바꾸기"><span class="sun">☀️</span><span class="moon">🌙</span></button>
 <div id="hero">
-<div class="cov">
 <div class="in">
-<p class="ep up">🐥 오리입수일지 · 도쿄 원정편</p>
+<p class="ep up">♨️ 오리입수일지 · 도쿄 원정편</p>
 <h1 class="logo up">오리입수일지</h1>
-<p class="hl up u2">도쿄 7일,<br><em>하루도 빠짐없이</em> <em>입수</em>하는<br>혼자 목욕 여행</p>
-<p class="dt up u2">2027. 1. 10 (일) — 1. 16 (토) · 도쿄 · 하코네 · 아타미 · 가마쿠라</p>
+<p class="hl up u2">도쿄 7일,<br><mark>하루도 빠짐없이</mark> <mark>입수</mark>하는<br>혼자 목욕 여행</p>
+<p class="dt up u2"><span>📅 2027. 1. 10 (일) — 1. 16 (토)</span><span>📍 도쿄 · 하코네 · 아타미 · 가마쿠라</span></p>
 </div>
-<div class="pool" aria-hidden="true">
-<svg class="mural" viewBox="0 0 600 260" preserveAspectRatio="xMidYMax slice">
-<g class="cloud" fill="#ffe9a8"><circle cx="60" cy="40" r="2.2"/><circle cx="140" cy="18" r="1.6"/><circle cx="520" cy="30" r="2.4"/><circle cx="430" cy="64" r="1.5"/><circle cx="250" cy="26" r="1.8"/><circle cx="575" cy="96" r="1.6"/></g>
-<path d="M10 150L100 70Q160 40 220 70L310 150Z" fill="#2c3d52"/><path d="M104 67Q160 38 216 67L198 84L182 74L166 90L150 76L134 88L118 77Z" fill="#f3eee2"/><circle cx="500" cy="64" r="20" fill="#ff8a3d" opacity=".85"/>
-<rect y="140" width="600" height="120" fill="#20303f"/>
-<g stroke="#2f475c" stroke-width="2"><path d="M0 170H600M0 200H600M0 230H600"/><path d="M40 140V260M100 140V260M160 140V260M220 140V260M280 140V260M340 140V260M400 140V260M460 140V260M520 140V260M580 140V260"/></g>
-<path d="M0 186Q75 176 150 186T300 186T450 186T600 186V260H0Z" fill="#3aa7c0" opacity=".9"/>
-<path class="wave" d="M60 200h70M250 212h90M430 198h80" stroke="#bff0fa" stroke-width="4" stroke-linecap="round" opacity=".7"/>
-<g class="steam" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".5"><path d="M150 190q-12-18 0-36t0-36"/><path d="M190 182q-12-18 0-36t0-36"/><path d="M430 188q-12-18 0-36t0-36"/></g>
-<g transform="translate(206 66)"><g class="oke"><use href="#duck" width="190" height="190"/></g></g>
-<path d="M0 214Q75 204 150 214T300 214T450 214T600 214V260H0Z" fill="#2f93ab"/>
-<path class="wave w2" d="M120 236h110M360 242h120" stroke="#bff0fa" stroke-width="4" stroke-linecap="round" opacity=".55"/>
-</svg>
-<p class="bub">오늘도 잘 담가지러<br>갑니다!</p>
-</div>
+<div class="sea" aria-hidden="true">
+<svg class="wv w1" viewBox="0 0 2400 120" preserveAspectRatio="none"><path d="M0 60Q150 20 300 60T600 60T900 60T1200 60T1500 60T1800 60T2100 60T2400 60V120H0Z"/></svg>
+<svg class="wv w2" viewBox="0 0 2400 120" preserveAspectRatio="none"><path d="M0 70Q150 35 300 70T600 70T900 70T1200 70T1500 70T1800 70T2100 70T2400 70V120H0Z"/></svg>
+<svg class="fd f1"><use href="#duck"/></svg><svg class="fd f2"><use href="#duck"/></svg><svg class="fd f3"><use href="#duck"/></svg><svg class="fd f4"><use href="#duck"/></svg>
+<span class="bb b1"></span><span class="bb b2"></span><span class="bb b3"></span>
+<svg class="wv w3" viewBox="0 0 2400 120" preserveAspectRatio="none"><path d="M0 84Q150 54 300 84T600 84T900 84T1200 84T1500 84T1800 84T2100 84T2400 84V120H0Z"/></svg>
 </div>
 </div>
 <main id="app"></main>
@@ -54,10 +45,10 @@
 <dialog id="sheet" aria-label="상세 정보"><div class="cl"><button data-close>닫기</button></div><div id="sb"></div></dialog>
 <div id="toast" popover="manual" role="status" aria-live="polite"></div>
 <noscript>자바스크립트를 켜야 볼 수 있어요.</noscript>
-<script src="data.js?v=25"></script>
-<script src="food.js?v=25"></script>
-<script src="plan.js?v=25"></script>
-<script src="edit.js?v=25"></script>
-<script src="app.js?v=25"></script>
+<script src="data.js?v=26"></script>
+<script src="food.js?v=26"></script>
+<script src="plan.js?v=26"></script>
+<script src="edit.js?v=26"></script>
+<script src="app.js?v=26"></script>
 </body>
 </html>
