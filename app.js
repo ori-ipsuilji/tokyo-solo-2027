@@ -44,13 +44,28 @@ const loadWx=()=>{
   r.forEach((x,i)=>x.daily.time.forEach((t,j)=>{const v=x.daily;if(v.temperature_2m_max[j]==null||v.weather_code[j]==null)return;WX[+t.slice(8)+k[i]]={hi:Math.round(v.temperature_2m_max[j]),lo:Math.round(v.temperature_2m_min[j]),code:v.weather_code[j],rain:v.precipitation_probability_max[j]}}));
   if(tab==='plan'||tab==='wx')draw()}).catch(()=>{})};
 
+/* 하루 한눈에: 출발·도착, 온욕과 이동 시간, 시간 막대, 주의할 점 */
+const mm=t=>{const m=+t.slice(0,2)*60+ +t.slice(3);return m<240?m+1440:m},hrs=m=>m>=60?Math.floor(m/60)+'시간'+(m%60?' '+m%60+'분':''):m+'분';
+const glance=d=>{
+ const S=d.s,f=S[0],l=S[S.length-1],st=mm(f.a),en=mm(l.b||l.a),A=300,Z=Math.max(1470,en+30),pc=m=>((m-A)/(Z-A)*100).toFixed(2);
+ let bath=0,nb=0,mv=0;const seg=[];
+ S.forEach(x=>{if(!x.b)return;const s=mm(x.a);let e=mm(x.b);if(e<s)e+=1440;const k=x.mv?'mv':x.id?P[[x.id].flat()[0]].c:x.k==='식사'?'eat':'see';
+  if(k==='mv')mv+=e-s;if(k==='bath'){bath+=e-s;nb++}seg.push(`<i class="sg ${k}" style="left:${pc(s)}%;width:${pc(A+e-s)}%;--n:${seg.length}"></i>`)});
+ const i=D.indexOf(d),nx=D[i+1],gap=nx?mm(nx.s[0].a)+1440-en:0,T=[];
+ if(mv>=360)T.push('이동 '+hrs(mv));if(nb>=3)T.push(`온욕 ${nb}곳`);if(st<390)T.push('새벽 출발');if(en>=1410)T.push('늦은 귀가');if(nx&&gap<540)T.push(`다음 날 출발까지 ${hrs(gap)}`);
+ const H=S.filter(x=>x.hard||x.k==='만남'),M=TODO.filter(t=>ids(d).includes(t[0]));
+ return `<section class="gl" aria-label="하루 한눈에"><div class="gn"><div><small>출발</small><b>${f.a}</b></div><div><small>${l.last?'숙소 도착':'마지막 일정'}</small><b>${l.b||l.a}</b></div><div><small>온욕</small><b>${nb}곳</b><span>${hrs(bath)}</span></div><div><small>이동·대기</small><b>${hrs(mv)}</b></div></div>
+ <div class="bar" role="img" aria-label="${f.a}부터 ${l.b||l.a}까지의 시간 막대">${seg.join('')}</div><div class="tk" aria-hidden="true">${[6,9,12,15,18,21,24].map(h=>`<span style="left:${pc(h*60)}%">${h}</span>`).join('')}</div>
+ <div class="lg" aria-hidden="true"><span class="bath">온욕</span><span class="eat">식사</span><span class="see">구경</span><span class="mv">이동</span></div>
+ ${T.length?`<p class="tg">${T.map(t=>`<span>${t}</span>`).join('')}</p>`:''}${H.length?`<p class="hd">${H.map(x=>`<span><b>${x.a}</b> ${x.id?P[[x.id].flat()[0]].t:x.t}</span>`).join('')}<small>늦으면 안 되는 시각</small></p>`:''}${M.length?`<div class="tdo"><small>이날 미리 예약·확인할 것</small>${M.map(([id,t])=>`<a href="#prep/${id}">${t}</a>`).join('')}</div>`:''}</section>`};
+
 /* 화면 */
 const item=(d,x,i)=>{
  const now=isNow(d,x);
  if(x.mv){const l=leg(d,i);return `<li class="mv"><time>${x.a}</time><div><span>${x.mv}</span>${x.x?`<small>${x.x}</small>`:''}</div>${l.to?`<a target="_blank" rel="noopener" aria-label="${x.mv} 길찾기" href="${route2(l.from,l.to,/^(걸어서|같은)/.test(x.mv))}">길찾기</a>`:''}</li>`}
  const a=x.id?[x.id].flat():[],c=x.id?P[a[0]].c:x.k==='식사'?'eat':'see',k=x.id?(c==='bath'?'온욕':c==='eat'?'식사':P[a[0]].g):x.k,tag=`<span class="k ${c}">${k}</span>`;
  const nm=a.length?P[a[0]].t:x.t,CH=chLabel(x);
- return `<li class="st ${c}"><div class="tc"><time>${x.a}${x.b?`<small>${x.b}</small>`:''}</time><button class="eb" data-do="ed" data-k="${htm(x.key)}" aria-label="${nm} 수정">수정</button></div><div class="bd">${now?'<span class="k tt">지금</span>':''}${x.lab?`<small class="lab">${x.lab}</small>`:''}${a.length?a.map(y=>`<a class="o" href="#${tab}/${y}"><b>${P[y].t}${ic('go')}</b>${P[y].s?`<small>${P[y].s}</small>`:''}</a>`).join('<i class="or">또는</i>'):`<b>${x.t}</b>`}<p>${tag}${a.length?tags(P[a[0]]):''}${x.x||''}</p>${E.memo[x.key]?`<p class="me">${htm(E.memo[x.key])}</p>`:''}${x.warn.map(w=>`<p class="al">${w}</p>`).join('')}${x.late?`<p class="if">처음 계획보다 ${x.late}분 늦게 시작해요.</p>`:''}${x.idle?`<p class="if">앞 일정 뒤로 ${x.idle}분이 비어요.</p>`:''}${a.length===1&&P[a[0]].warn?`<p class="w">${P[a[0]].warn}</p>`:''}${a.length?'':`<a class="mp" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x.q)}">지도에서 보기</a>`}${CH?`<button class="pk chb" data-do="choose" data-k="${htm(x.key)}" aria-haspopup="dialog">${CH}${ic('go')}</button>`:''}${x.plus?`<button class="pk chb" data-do="off" data-k="${htm(x.key)}" aria-label="${nm}, 일정에서 빼기">일정에서 빼기</button>`:''}</div></li>`};
+ return `<li class="st ${c}${now?' now':''}"><div class="tc"><time>${x.a}${x.b?`<small>${x.b}</small>`:''}</time><button class="eb" data-do="ed" data-k="${htm(x.key)}" aria-label="${nm} 수정">수정</button></div><div class="bd">${now?'<span class="k tt">지금</span>':''}${x.lab?`<small class="lab">${x.lab}</small>`:''}${a.length?a.map(y=>`<a class="o" href="#${tab}/${y}"><b>${P[y].t}${ic('go')}</b>${P[y].s?`<small>${P[y].s}</small>`:''}</a>`).join('<i class="or">또는</i>'):`<b>${x.t}</b>`}<p>${tag}${a.length?tags(P[a[0]]):''}${x.x||''}</p>${E.memo[x.key]?`<p class="me">${htm(E.memo[x.key])}</p>`:''}${x.warn.map(w=>`<p class="al">${w}</p>`).join('')}${x.late?`<p class="if">처음 계획보다 ${x.late}분 늦게 시작해요.</p>`:''}${x.idle?`<p class="if">앞 일정 뒤로 ${x.idle}분이 비어요.</p>`:''}${a.length===1&&P[a[0]].warn?`<p class="w">${P[a[0]].warn}</p>`:''}${a.length?'':`<a class="mp" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x.q)}">지도에서 보기</a>`}${CH?`<button class="pk chb" data-do="choose" data-k="${htm(x.key)}" aria-haspopup="dialog">${CH}${ic('go')}</button>`:''}${x.plus?`<button class="pk chb" data-do="off" data-k="${htm(x.key)}" aria-label="${nm}, 일정에서 빼기">일정에서 빼기</button>`:''}</div></li>`};
 const isNow=(d,x)=>{if(!x.b||tokyo!=='2027-01-'+d.n)return false;const t=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Tokyo',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(Date.now());return t>=x.a&&(t<x.b||x.b<x.a)};
 const card=([d,id,p,s])=>`<article class="card${s||p.rec||p.own?' ck':''}${inPlan(id)?' sel':''}"><a href="#${tab}/${id}"><div class="nor ${p.c}${p.rec?' rec':''}" aria-hidden="true"><span lang="ja">${p.ja}</span></div><div class="cb"><p class="m">${d?`1/${d.n} ${d.w} · `:''}${p.st}</p><h2>${p.t}${p.s?` <small>${p.s}</small>`:''}</h2>${tags(p)}${p.lk?`<span class="k">취향 · ${p.lk}</span>`:p.c==='eat'&&!p.rec&&!p.own?'<span class="k eat">먹고 싶던 곳</span>':''}<p>${p.d}</p><dl class="kv">${[['시간',p.h],['요금',p.fee],[p.c==='eat'?'메뉴':'구성',p.c==='bath'?(p.rooms||[]).slice(0,3).map(r=>r[0]).join(', '):p.c==='eat'&&id!=='iseebi'&&p.menu?p.menu[0]:'']].filter(x=>x[1]).map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}</dl></div></a>${s||p.rec||p.own?`<div class="ca">${actBtn(id,s)}</div>`:''}</article>`;
 const list=(c,h,s,fs)=>{
@@ -60,7 +75,7 @@ const list=(c,h,s,fs)=>{
 const amt=id=>id in B.amt?B.amt[id]:P[id].y;
 const V={
 plan(){const d=D.find(x=>x.n===day),w=wxOf(d.n,d.c[0]);
- return dayTabs()+`<div class="dh"><h2>1/${d.n} ${d.w}</h2><b>${d.a}</b></div><p>${d.l}</p><a class="wl" href="#wx"><b>${CITY[d.c[0]][0]} ${w.b}</b><span>${w.s}</span></a><ol class="tl">${d.s.map((x,i)=>item(d,x,i)).join('')}</ol>${d.off.length?`<div class="offs"><h2>뺀 일정</h2>${d.off.map(o=>`<div><span>${o.t}</span><button class="pk" data-do="back" data-k="${htm(o.k)}" aria-label="${o.t} 다시 넣기">다시 넣기</button></div>`).join('')}</div>`:''}<div class="act"><button class="btn s" data-do="new">일정 추가</button>${touched(d.n)?'<button class="btn" data-do="reset">이날 처음대로</button>':''}<button class="btn" data-do="share">다른 기기로 옮기기</button></div><p class="note">‘수정’에서 시각과 머무는 시간, 장소를 바꾸면 뒤 일정이 함께 움직여요. 바꾼 내용은 이 기기에만 저장돼요.</p><p class="note">이동시간은 구글 지도 조회값에 여유를 더한 계획값이에요. 숙소를 오가는 시간은 하마마쓰초역 기준이에요.</p>`},
+ return dayTabs()+`<div class="dh"><h2>1/${d.n} ${d.w}</h2><b>${d.a}</b></div><p>${d.l}</p><a class="wl" href="#wx"><b>${CITY[d.c[0]][0]} ${w.b}</b><span>${w.s}</span></a>${glance(d)}<div class="tlw"><span class="tlp" aria-hidden="true"></span><ol class="tl">${d.s.map((x,i)=>item(d,x,i)).join('')}</ol></div>${d.off.length?`<div class="offs"><h2>뺀 일정</h2>${d.off.map(o=>`<div><span>${o.t}</span><button class="pk" data-do="back" data-k="${htm(o.k)}" aria-label="${o.t} 다시 넣기">다시 넣기</button></div>`).join('')}</div>`:''}<div class="act"><button class="btn s" data-do="new">일정 추가</button>${touched(d.n)?'<button class="btn" data-do="reset">이날 처음대로</button>':''}<button class="btn" data-do="share">다른 기기로 옮기기</button></div><p class="note">‘수정’에서 시각과 머무는 시간, 장소를 바꾸면 뒤 일정이 함께 움직여요. 바꾼 내용은 이 기기에만 저장돼요.</p><p class="note">이동시간은 구글 지도 조회값에 여유를 더한 계획값이에요. 숙소를 오가는 시간은 하마마쓰초역 기준이에요.</p>`},
 sauna:()=>list('bath','사우나·목욕탕','여성 쪽 시설을 기준으로 정리했어요. 누르면 사우나실과 냉탕, 주의할 점이 나와요.',[['','전체'],['am','아침부터'],['ok','타투 가능'],['cover','타투 크기 제한'],['ask','타투 확인 필요']]),
 food(){const d=D.find(x=>x.n===day),b=BASE.find(x=>x.n===day),M=b.s.filter(x=>!x.mv&&isMeal(x)),G=b.s.flatMap(x=>x.g||[]).filter(id=>P[id].c==='eat'),am=Object.keys(P).filter(id=>P[id].am&&day>11&&day<16),more=d.s.filter(x=>x.plus&&P[x.id].own&&P[x.id].c==='eat').map(x=>x.id);
  const sec=(h,s,L)=>`<section class="ms"><h2 class="h2">${h}</h2>${s?`<p class="sub">${s}</p>`:''}<div class="grid">${L.map(card).join('')}</div></section>`;
@@ -144,20 +159,37 @@ $('#sheet').addEventListener('change',e=>{if(!ed||!ed.k)return;const k=ed.k,n=+k
 $('#sheet').addEventListener('submit',e=>{e.preventDefault();const t=e.target.dataset.form;
  if(t==='own'&&ed&&ed.k){const v=$('#eow').value.trim();if(!v)return;const s=stepOf(ed.k),c=s.x.o?(isMeal(s.x.o)?'eat':s.x.o.id&&P[[s.x.o.id].flat()[0]].c||'see'):'see';E.pick[ed.k]=addOwn(v,c);commit('바꿨어요.',s.d.n)}
  else if(t==='new'){const v=$('#nna').value.trim(),m=Math.round(+$('#ndu').value);if(!v||!(m>=5&&m<=600))return;addTo(day,addOwn(v,$('#nty').value),$('#naf').value);E.dur[E.add[E.add.length-1].k]=m;commit('일정에 넣었어요.',day)}});
-const draw=()=>{$('#hero').hidden=tab!=='plan';$('#nav').innerHTML=T.map(([k,t])=>`<a href="#${k}" ${k===tab?'aria-current="page"':''}>${ic(k)}${t}</a>`).join('');$('#app').innerHTML=V[tab]();total()};
+/* 움직임: 탭이나 날짜를 바꿀 때만 스크롤에 맞춰 하나씩 나타나요. 일정을 고칠 때는 바로 보여요 */
+const RM=matchMedia('(prefers-reduced-motion: reduce)');let anim=true,sx=0,io=null;
+const motion=()=>{
+ if(io){io.disconnect();io=null}
+ const go=anim&&!RM.matches&&'IntersectionObserver' in window;anim=false;
+ $('#nav').classList.toggle('bump',go);if(!go)return;
+ const app=$('#app');app.style.setProperty('--sx',sx+'px');sx=0;
+ io=new IntersectionObserver(es=>{let n=0;es.forEach(e=>{if(!e.isIntersecting)return;e.target.style.setProperty('--d',Math.min(n++,8)*55+'ms');e.target.classList.add('shown');io.unobserve(e.target)})},{rootMargin:'0px 0px -6% 0px'});
+ app.querySelectorAll('.dh,.dh+p,.wl,.gl,.tl>li,.card,.wx>li,.todo,.todo li,.leg,.mny,.h2,.vh,.tot,.offs,.act,.chips').forEach(el=>{el.classList.add('rv');io.observe(el)})};
+/* 스크롤: 히어로 그림은 천천히, 시간표 선은 읽은 만큼 채워요 */
+let tick=0;
+const onScroll=()=>{if(tick)return;tick=requestAnimationFrame(()=>{tick=0;const y=scrollY;
+ if(!RM.matches&&tab==='plan'){const m=$('.mural');if(m&&y<700)m.style.transform=`translateY(${y*.35}px)`}
+ const w=$('.tlw');if(w){const r=w.getBoundingClientRect(),v=innerHeight*.6;w.style.setProperty('--p',Math.max(0,Math.min(1,(v-r.top)/r.height)).toFixed(4))}
+ const nb=$('#nowb');if(nb){const n=$('.tl .now');nb.hidden=!n||Math.abs(n.getBoundingClientRect().top-innerHeight/2)<innerHeight*.45}})};
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
+const draw=()=>{$('#hero').hidden=tab!=='plan';$('#nav').innerHTML=T.map(([k,t])=>`<a href="#${k}" ${k===tab?'aria-current="page"':''}>${ic(k)}${t}</a>`).join('');$('#app').innerHTML=V[tab]()+(isTrip&&tab==='plan'&&day===+tokyo.slice(8)?'<button id="nowb" class="nowb" hidden>지금 일정으로</button>':'');total();motion();onScroll()};
 let first=true;
 const route=()=>{readLink();let [t,id]=location.hash.slice(1).split('/');
  let dn=0;if(/^d1[0-6]$/.test(t)){dn=+t.slice(1)!==day;day=+t.slice(1);t='plan'}
  if(!Object.hasOwn(V,t))t='plan';
- if(t!==tab||first||dn){tab=t;draw();if(!first)scrollTo(0,0)}first=false;
+ if(t!==tab||first||dn){tab=t;anim=true;draw();if(!first)scrollTo(0,0)}first=false;
  if(id&&Object.hasOwn(P,id))sheet(id);else if($('#sheet').open&&!ed)$('#sheet').close()};
 addEventListener('hashchange',route);
 const tidy=()=>{if(location.hash.includes('/'))history.replaceState(null,'','#'+tab)},shut=()=>{$('#sheet').close();tidy()};
 $('#sheet').addEventListener('close',()=>{ed=null;tidy()});
 $('#sheet').addEventListener('click',e=>{if(e.target===$('#sheet')||e.target.closest('[data-close]'))shut()});
 $('#app').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=b.dataset;
- if(s.day){day=+s.day;const y=$('.days').getBoundingClientRect().top<=70;draw();if(y)$('#app').scrollIntoView();$(`[data-day="${day}"]`).focus({preventScroll:true})}
- else if(s.fil!=null){fil[tab]=s.fil;draw()}
+ if(b.id==='nowb'){const n=$('.tl .now');if(n)n.scrollIntoView({behavior:RM.matches?'auto':'smooth',block:'center'});return}
+ if(s.day){if(+s.day===day)return;sx=+s.day>day?28:-28;day=+s.day;anim=true;const y=$('.days').getBoundingClientRect().top<=70;draw();if(y)$('#app').scrollIntoView();$(`[data-day="${day}"]`).focus({preventScroll:true})}
+ else if(s.fil!=null){fil[tab]=s.fil;anim=true;draw()}
  else if(s.del){B.ext.splice(+s.del,1);saveB();draw()}});
 $('#app').addEventListener('input',e=>{const t=e.target;if(t.dataset.amt){B.amt[t.dataset.amt]=t.value===''?null:Math.max(0,+t.value);saveB();total()}else if(t.id==='fx'&&+t.value>0){B.fx=+t.value/100;saveB();total()}});
 $('#app').addEventListener('submit',e=>{e.preventDefault();const n=$('#en').value.trim();if(!n)return;B.ext.push([n,+$('#ey').value]);saveB();draw();$('#en').focus()});
