@@ -39,14 +39,14 @@ const make=d0=>{
   out.push({id:a.id,key:a.k,plus:1,len:p.stay||(p.c==='eat'?40:p.c==='bath'?90:30),x:''});adds(a.k)});
  adds(n+':start');
  d0.s.forEach(x=>{
-  if(x.mv){const y={...x,m:span(x)};if(next){y.mv=next[0];y.m=next[1];delete y.x;next=null}out.push(y);return}
+  if(x.mv){const y={...x,m:span(x)};if(next){y.mv=next[0];y.m=next[1];delete y.x;delete y.y;delete y.inc;y.unk=1;next=null}out.push(y);return}
   const k=keyOf(n,x),v=E.pick[k],y={...x,key:k,plan:min(x.a),len:span(x),o:x};
   if(v==='off'){off.push({k,t:x.id?P[[x.id].flat()[0]].t:x.t});out.push({gap:1})}
   else{
    if(v&&P[v]){
     y.id=v;y.got=1;y.lab=x.t||'';delete y.t;if(x.id&&![x.id].flat().includes(v))y.x='';
     const al=(x.alt||{})[v],pre=out[out.length-1];
-    if(al){if(pre&&pre.mv){pre.mv=al[0];pre.m=al[1];delete pre.x}next=[al[2],al[3]];y.plan=min(al[4]);if(al[5])y.len=al[5]}}
+    if(al){if(pre&&pre.mv){pre.mv=al[0];pre.m=al[1];delete pre.x;delete pre.y;delete pre.inc;pre.unk=1}next=[al[2],al[3]];y.plan=min(al[4]);if(al[5])y.len=al[5]}}
    out.push(y)}
   adds(k)});
  /* 뺀 일정의 앞뒤 이동을 하나로 이어요 */
@@ -59,7 +59,7 @@ const make=d0=>{
    s.pop();i++;
    if((p.first&&q.last)||(p.from&&p.from===to))continue;
    const w=/^걸어서/.test(p.mv)&&/^걸어서/.test(q.mv);
-   s.push({mv:w?'걸어서 이동':q.last?'숙소로 이동':p.first?'하마마쓰초에서 이동':'전철로 이동',x:'앞뒤 일정이 바뀌었어요. 걸리는 시간은 길찾기로 확인하세요.',m:Math.max(p.m,q.m),first:p.first,last:q.last,from:p.from,to:q.to})}}
+   s.push({mv:w?'걸어서 이동':q.last?'숙소로 이동':p.first?'하마마쓰초에서 이동':'전철로 이동',x:'앞뒤 일정이 바뀌었어요. 걸리는 시간은 길찾기로 확인하세요.',unk:w?0:1,m:Math.max(p.m,q.m),first:p.first,last:q.last,from:p.from,to:q.to})}}
  /* 시각 계산: 일정은 계획한 시각보다 일찍 시작하지 않고, 앞이 늦으면 같이 밀려요 */
  const want=y=>E.at[y.key]?min(E.at[y.key]):y.plan,len=y=>y.mv?y.m:E.dur[y.key]||y.len;
  const f=s.findIndex(y=>!y.mv&&want(y)!=null);
