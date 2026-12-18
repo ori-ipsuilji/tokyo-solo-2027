@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="theme-color" content="#fbf6ea">
+<meta name="theme-color" content="#edf6f6">
 <script>try{var s=localStorage.getItem("tokyo-solo-2027-theme"),t=s?JSON.parse(s):(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="light"}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>도쿄 혼자 목욕 여행</title>
@@ -10,8 +10,9 @@
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2317140f'/><text x='32' y='46' font-size='38' text-anchor='middle'>🐥</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Black+Han+Sans&family=Gowun+Dodum&family=M+PLUS+Rounded+1c:wght@800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=27">
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Gowun+Dodum&family=M+PLUS+Rounded+1c:wght@800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=28">
 </head>
 <body>
 <div id="bar" hidden></div>
@@ -23,36 +24,53 @@
 <circle cx="88" cy="22" r="4.6" fill="#2b2118"/><circle cx="89.6" cy="20.4" r="1.5" fill="#fff"/>
 <ellipse cx="78" cy="14" rx="7" ry="3.5" fill="#fff" opacity=".55" transform="rotate(-25 78 14)"/>
 </symbol></svg>
-<div id="deco" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <button id="theme" type="button" aria-label="밤 화면으로 바꾸기"><span class="sun">☀️</span><span class="moon">🌙</span></button>
 <div id="hero">
-<div class="big" aria-hidden="true"><span>入水</span></div>
-<div class="stamp" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="ring" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1 -90 0"/></defs><circle cx="60" cy="60" r="58"/><text><textPath href="#ring">SENTO ✦ SAUNA ✦ ONSEN ✦ 7 DAYS ✦</textPath></text></svg><svg class="sd"><use href="#duck"/></svg></div>
+<div class="sky">
+<svg class="scene" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><pattern id="tile" width="22" height="11" patternUnits="userSpaceOnUse"><path d="M0 10.5H22M21.5 0V11"/></pattern></defs>
+<g class="s-star"><circle cx="90" cy="40" r="2"/><circle cx="210" cy="90" r="2.5"/><circle cx="330" cy="30" r="2"/><circle cx="420" cy="70" r="1.8"/><circle cx="560" cy="40" r="2.4"/><circle cx="640" cy="120" r="1.8"/><circle cx="860" cy="40" r="2"/><circle cx="960" cy="110" r="2.6"/><circle cx="1080" cy="50" r="2"/><circle cx="1150" cy="130" r="1.8"/><circle cx="300" cy="150" r="1.6"/><circle cx="1000" cy="180" r="1.8"/></g>
+<g class="s-sun"><circle cx="760" cy="104" r="72" class="halo"/><circle cx="760" cy="104" r="44"/></g>
+<g class="s-moon"><circle cx="760" cy="104" r="38"/><circle cx="746" cy="94" r="7" class="cr"/><circle cx="774" cy="118" r="5" class="cr"/></g>
+<g class="s-cloud c1"><path d="M432 150h104a22 22 0 0 0-10-42 30 30 0 0 0-56 2 22 22 0 0 0-38 40z"/></g>
+<g class="s-cloud c2"><path d="M880 84h88a18 18 0 0 0-8-34 25 25 0 0 0-46 2 18 18 0 0 0-34 32z"/></g>
+<g class="s-cloud c3"><path d="M120 128h76a16 16 0 0 0-7-30 22 22 0 0 0-40 2 16 16 0 0 0-29 28z"/></g>
+<g transform="translate(40 0)"><path class="s-fuji" d="M290 312L462 158Q500 128 538 158L716 312Z"/>
+<path class="s-snow" d="M424 192L462 158Q500 128 538 158L576 192L556 184L538 198L520 184L500 200L482 184L462 198L444 184Z"/>
+</g><path class="s-city" d="M0 312V252h34v-22h38v82h4V214h46v98h6v-60h40v-26h30v86h8v-48h44v48h22V312ZM612 312v-40h34v-24h40v64h30v-86h42v86h12v-52h40v-20h36v72h8v-104h46v104h10v-62h40v62h12v-40h44v-30h36v70h40v-54h38v54h40V312Z"/>
+<g class="s-tower"><path d="M676 312L692 206L696 156L699 108L700 84L701 108L704 156L708 206L724 312H712L700 238L688 312Z"/><rect class="tw" x="688" y="200" width="24" height="9" rx="2"/><rect class="tw" x="693" y="150" width="14" height="7" rx="2"/></g>
+<g transform="translate(40 0)"><g class="s-sento"><rect class="wall" x="378" y="258" width="136" height="54"/><path class="roof" d="M360 260Q392 260 408 242Q446 206 484 242Q500 260 532 260V270H360Z"/><path class="noren" d="M416 270h60v28h-60z"/><path class="slit" d="M436 270v28M456 270v28"/><text x="446" y="292" class="yu">ゆ</text>
+<rect class="chim" x="544" y="170" width="16" height="142"/><rect class="band" x="544" y="186" width="16" height="10"/></g>
+<g class="s-smoke"><circle class="p1" cx="552" cy="150" r="10"/><circle class="p2" cx="564" cy="124" r="14"/><circle class="p3" cx="548" cy="96" r="12"/></g>
+</g><rect class="s-tile" x="0" y="306" width="1200" height="26"/><rect class="s-grout" x="0" y="306" width="1200" height="26" fill="url(#tile)"/>
+<path class="s-w1" d="M-200 330Q-150 320 -100 330T0 330T100 330T200 330T300 330T400 330T500 330T600 330T700 330T800 330T900 330T1000 330T1100 330T1200 330T1300 330T1400 330V400H-200Z"/>
+<g class="s-steam"><path class="q1" d="M300 318q-12-14 0-28t0-28"/><path class="q2" d="M640 318q-12-14 0-28t0-28"/><path class="q3" d="M960 318q-12-14 0-28t0-28"/></g>
+<use href="#duck" class="sd d1" x="448" y="286" width="88" height="74"/>
+<use href="#duck" class="sd d2" x="582" y="304" width="56" height="47"/>
+<use href="#duck" class="sd d3" x="350" y="304" width="52" height="44"/>
+<use href="#duck" class="sd d4" x="860" y="296" width="70" height="58"/>
+<use href="#duck" class="sd d5" x="160" y="300" width="60" height="50"/>
+<use href="#duck" class="sd d6" x="1050" y="304" width="52" height="44"/>
+<path class="s-w2" d="M-200 356Q-150 348 -100 356T0 356T100 356T200 356T300 356T400 356T500 356T600 356T700 356T800 356T900 356T1000 356T1100 356T1200 356T1300 356T1400 356V400H-200Z"/>
+</svg>
 <div class="in">
-<p class="ep up">♨️ 오리입수일지 · 도쿄 원정편</p>
-<h1 class="logo up">오리입수일지</h1>
-<p class="hl up u2">도쿄 7일,<br><mark>하루도 빠짐없이</mark> <mark>입수</mark>하는<br>혼자 목욕 여행</p>
-<p class="dt up u2"><span>📅 2027. 1. 10 (일) — 1. 16 (토)</span><span>📍 도쿄 · 하코네 · 아타미 · 가마쿠라</span></p>
+<p class="brand up"><svg><use href="#duck"/></svg>오리입수일지</p>
+<h1 class="up">도쿄에서<br>7일 내내 입수!</h1>
+<p class="lead up u2">하루도 빠짐없이 담그는 혼자 목욕 여행.<br>2027. 1. 10 (일) – 1. 16 (토) · 도쿄 · 하코네 · 아타미 · 가마쿠라</p>
+<p class="hbs up u2"><button class="hb main" id="go" type="button">일정 보기 <svg class="ic"><path d="M6 9l6 6 6-6"/></svg></button><a class="hb yz" href="#cost">파스모 충전</a></p>
 </div>
-<div class="sea" aria-hidden="true">
-<svg class="wv w1" viewBox="0 0 2400 120" preserveAspectRatio="none"><path d="M0 60Q150 20 300 60T600 60T900 60T1200 60T1500 60T1800 60T2100 60T2400 60V120H0Z"/></svg>
-<svg class="wv w2" viewBox="0 0 2400 120" preserveAspectRatio="none"><path d="M0 70Q150 35 300 70T600 70T900 70T1200 70T1500 70T1800 70T2100 70T2400 70V120H0Z"/></svg>
-<svg class="fd f1"><use href="#duck"/></svg><svg class="fd f2"><use href="#duck"/></svg><svg class="fd f3"><use href="#duck"/></svg><svg class="fd f4"><use href="#duck"/></svg>
-<span class="bb b1"></span><span class="bb b2"></span><span class="bb b3"></span>
-<svg class="wv w3" viewBox="0 0 2400 120" preserveAspectRatio="none"><path d="M0 84Q150 54 300 84T600 84T900 84T1200 84T1500 84T1800 84T2100 84T2400 84V120H0Z"/></svg>
 </div>
-<div class="tapes" aria-hidden="true"><p class="tp t1"><span>입수 16회 ✦ 7 DAYS IN TOKYO ✦ 냉탕 ✦ 외기욕 ✦ 오늘도 잘 담가졌습니다 ✦ 입수 16회 ✦ 7 DAYS IN TOKYO ✦ 냉탕 ✦ 외기욕 ✦ 오늘도 잘 담가졌습니다 ✦ </span></p><p class="tp t2"><span lang="ja">サウナ ✦ 水風呂 ✦ 外気浴 ✦ ととのい ✦ 銭湯 ✦ 温泉 ✦ サウナ ✦ 水風呂 ✦ 外気浴 ✦ ととのい ✦ 銭湯 ✦ 温泉 ✦ </span></p></div>
-</div>
+<div class="in"><dl class="score" id="score"></dl></div>
 </div>
 <main id="app"></main>
 <nav id="nav" aria-label="메뉴"></nav>
 <dialog id="sheet" aria-label="상세 정보"><div class="cl"><button data-close>닫기</button></div><div id="sb"></div></dialog>
 <div id="toast" popover="manual" role="status" aria-live="polite"></div>
 <noscript>자바스크립트를 켜야 볼 수 있어요.</noscript>
-<script src="data.js?v=27"></script>
-<script src="food.js?v=27"></script>
-<script src="plan.js?v=27"></script>
-<script src="edit.js?v=27"></script>
-<script src="app.js?v=27"></script>
+<script src="data.js?v=28"></script>
+<script src="food.js?v=28"></script>
+<script src="plan.js?v=28"></script>
+<script src="edit.js?v=28"></script>
+<script src="app.js?v=28"></script>
 </body>
 </html>

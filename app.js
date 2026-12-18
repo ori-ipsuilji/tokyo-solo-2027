@@ -88,7 +88,7 @@ const list=(c,h,s,fs)=>{
 const amt=id=>id in B.amt?B.amt[id]:P[id].y;
 const V={
 plan(){const d=D.find(x=>x.n===day),w=wxOf(d.n,d.c[0]),tot=dives(),i=D.indexOf(d);
- return dayTabs()+`<div class="dh"><span class="bgn" aria-hidden="true">${String(i+1).padStart(2,'0')}</span><p class="ep">오리입수일지 도쿄편 ${i+1}일차 · 총 ${tot}번 입수 중</p><h2>1/${d.n} <em>${d.w}</em></h2><b>${d.a}</b></div><div class="say">${dk()}<p>${d.l}</p></div><a class="wl" href="#wx"><b>${CITY[d.c[0]][0]} ${w.b}</b><span>${w.s}</span></a>${glance(d)}<div class="tlw"><span class="tlp" aria-hidden="true"></span><ol class="tl">${d.s.map((x,i)=>item(d,x,i)).join('')}</ol></div>${d.off.length?`<div class="offs"><h2>뺀 일정</h2>${d.off.map(o=>`<div><span>${o.t}</span><button class="pk" data-do="back" data-k="${htm(o.k)}" aria-label="${o.t} 다시 넣기">다시 넣기</button></div>`).join('')}</div>`:''}<div class="act"><button class="btn s" data-do="new">일정 추가</button>${touched(d.n)?'<button class="btn" data-do="reset">이날 처음대로</button>':''}<button class="btn" data-do="share">다른 기기로 옮기기</button></div><p class="note">‘수정’에서 시각과 머무는 시간, 장소를 바꾸면 뒤 일정이 함께 움직여요. 바꾼 내용은 이 기기에만 저장돼요.</p><p class="note">이동시간은 구글 지도 조회값에 여유를 더한 계획값이에요. 숙소를 오가는 시간은 하마마쓰초역 기준이에요.</p>`},
+ return dayTabs()+`<div class="dh"><p class="ep">오리입수일지 도쿄편 ${i+1}일차 · 총 ${tot}번 입수 중</p><h2>1/${d.n} <em>${d.w}</em></h2><b>${d.a}</b></div><div class="say">${dk()}<p>${d.l}</p></div><a class="wl" href="#wx"><b>${CITY[d.c[0]][0]} ${w.b}</b><span>${w.s}</span></a>${glance(d)}<div class="tlw"><span class="tlp" aria-hidden="true"></span><ol class="tl">${d.s.map((x,i)=>item(d,x,i)).join('')}</ol></div>${d.off.length?`<div class="offs"><h2>뺀 일정</h2>${d.off.map(o=>`<div><span>${o.t}</span><button class="pk" data-do="back" data-k="${htm(o.k)}" aria-label="${o.t} 다시 넣기">다시 넣기</button></div>`).join('')}</div>`:''}<div class="act"><button class="btn s" data-do="new">일정 추가</button>${touched(d.n)?'<button class="btn" data-do="reset">이날 처음대로</button>':''}<button class="btn" data-do="share">다른 기기로 옮기기</button></div><p class="note">‘수정’에서 시각과 머무는 시간, 장소를 바꾸면 뒤 일정이 함께 움직여요. 바꾼 내용은 이 기기에만 저장돼요.</p><p class="note">이동시간은 구글 지도 조회값에 여유를 더한 계획값이에요. 숙소를 오가는 시간은 하마마쓰초역 기준이에요.</p>`},
 sauna:()=>list('bath','사우나·목욕탕','여성 쪽 시설을 기준으로 정리했어요. 누르면 사우나실과 냉탕, 주의할 점이 나와요.',[['','전체'],['am','아침부터'],['ok','타투 가능'],['cover','타투 크기 제한'],['ask','타투 확인 필요']]),
 food(){const d=D.find(x=>x.n===day),b=BASE.find(x=>x.n===day),M=b.s.filter(x=>!x.mv&&isMeal(x)),G=b.s.flatMap(x=>x.g||[]).filter(id=>P[id].c==='eat'),am=Object.keys(P).filter(id=>P[id].am&&day>11&&day<16),more=d.s.filter(x=>x.plus&&P[x.id].own&&P[x.id].c==='eat').map(x=>x.id);
  const sec=(h,s,L)=>`<section class="ms"><h2 class="h2">${h}</h2>${s?`<p class="sub">${s}</p>`:''}<div class="grid">${L.map(card).join('')}</div></section>`;
@@ -184,17 +184,13 @@ const motion=()=>{
 /* 스크롤: 히어로 그림은 천천히, 시간표 선은 읽은 만큼 채워요 */
 let tick=0;
 const onScroll=()=>{if(tick)return;tick=requestAnimationFrame(()=>{tick=0;const y=scrollY;
- if(!RM.matches&&tab==='plan'&&y<900)$('#hero').style.setProperty('--sy',y)
  const w=$('.tlw');if(w){const r=w.getBoundingClientRect(),v=innerHeight*.6;w.style.setProperty('--p',Math.max(0,Math.min(1,(v-r.top)/r.height)).toFixed(4))}
  const nb=$('#nowb');if(nb){const n=$('.tl .now');nb.hidden=!n||Math.abs(n.getBoundingClientRect().top-innerHeight/2)<innerHeight*.45}})};
 addEventListener('scroll',onScroll,{passive:true});
-/* 마우스를 따라 히어로 레이어와 카드가 살짝 기울어요 (터치 화면은 스크롤로만) */
-if(matchMedia('(hover:hover) and (pointer:fine)').matches){
- $('#hero').addEventListener('pointermove',e=>{if(RM.matches)return;const h=e.currentTarget,r=h.getBoundingClientRect();h.style.setProperty('--mx',((e.clientX-r.left)/r.width-.5).toFixed(3));h.style.setProperty('--my',((e.clientY-r.top)/r.height-.5).toFixed(3))});
- $('#hero').addEventListener('pointerleave',e=>{e.currentTarget.style.setProperty('--mx',0);e.currentTarget.style.setProperty('--my',0)});
- document.addEventListener('pointermove',e=>{if(RM.matches)return;const c=e.target.closest&&e.target.closest('.card');document.querySelectorAll('.card.tilt').forEach(x=>{if(x!==c){x.classList.remove('tilt');x.style.removeProperty('--rx');x.style.removeProperty('--ry')}});if(!c)return;const r=c.getBoundingClientRect();c.classList.add('tilt');c.style.setProperty('--ry',(((e.clientX-r.left)/r.width-.5)*10).toFixed(2)+'deg');c.style.setProperty('--rx',((.5-(e.clientY-r.top)/r.height)*8).toFixed(2)+'deg')},{passive:true});
-}addEventListener('resize',onScroll);
-const draw=()=>{$('#hero').hidden=tab!=='plan';$('#nav').innerHTML=T.map(([k,t])=>`<a href="#${k}" ${k===tab?'aria-current="page"':''}>${ic(k)}${t}</a>`).join('');$('#app').innerHTML=V[tab]()+'<p class="sig">'+dk()+'오리입수일지 · 오늘도 잘 담가졌습니다!</p>'+(isTrip&&tab==='plan'&&day===+tokyo.slice(8)?'<button id="nowb" class="nowb" hidden>지금 일정으로</button>':'');total();motion();onScroll()};
+addEventListener('resize',onScroll);
+const score=()=>{const f=fareAll();$('#score').innerHTML=`<div><dt>여행</dt><dd>${D.length}<small>일</small></dd></div><div><dt>입수</dt><dd>${dives()}<small>번</small></dd></div><div><dt>교통비</dt><dd>${f.s.toLocaleString()}<small>엔</small></dd></div>`};
+$('#go').addEventListener('click',()=>$('#app').scrollIntoView({behavior:RM.matches?'auto':'smooth'}));
+const draw=()=>{$('#hero').hidden=tab!=='plan';if(tab==='plan')score();$('#nav').innerHTML=T.map(([k,t])=>`<a href="#${k}" ${k===tab?'aria-current="page"':''}>${ic(k)}${t}</a>`).join('');$('#app').innerHTML=V[tab]()+'<p class="sig">'+dk()+'오리입수일지 · 오늘도 잘 담가졌습니다!</p>'+(isTrip&&tab==='plan'&&day===+tokyo.slice(8)?'<button id="nowb" class="nowb" hidden>지금 일정으로</button>':'');total();motion();onScroll()};
 let first=true;
 const route=()=>{readLink();let [t,id]=location.hash.slice(1).split('/');
  let dn=0;if(/^d1[0-6]$/.test(t)){dn=+t.slice(1)!==day;day=+t.slice(1);t='plan'}
@@ -214,7 +210,7 @@ $('#app').addEventListener('input',e=>{const t=e.target;if(t.dataset.amt){B.amt[
 $('#app').addEventListener('submit',e=>{e.preventDefault();const n=$('#en').value.trim();if(!n)return;B.ext.push([n,+$('#ey').value]);saveB();draw();$('#en').focus()});
 /* 낮밤 바꾸기: 고른 값은 이 기기에 기억해요. 고르기 전에는 기기 설정을 따라요 */
 const TK='tokyo-solo-2027-theme',html=document.documentElement;
-const paint=t=>{html.dataset.theme=t;$('#theme').setAttribute('aria-label',t==='dark'?'낮 화면으로 바꾸기':'밤 화면으로 바꾸기');$('meta[name=theme-color]').content=t==='dark'?'#17140f':'#fbf6ea'};
+const paint=t=>{html.dataset.theme=t;$('#theme').setAttribute('aria-label',t==='dark'?'낮 화면으로 바꾸기':'밤 화면으로 바꾸기');$('meta[name=theme-color]').content=t==='dark'?'#141d3a':'#edf6f6'};
 $('#theme').addEventListener('click',()=>{const t=html.dataset.theme==='dark'?'light':'dark';html.classList.add('tswap');paint(t);keep(TK,t);setTimeout(()=>html.classList.remove('tswap'),450)});
 paint(html.dataset.theme==='dark'?'dark':'light');
 route();loadWx();
