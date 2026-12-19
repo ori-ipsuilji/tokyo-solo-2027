@@ -3,6 +3,8 @@
 const BASE=D.slice();
 const min=t=>+t.slice(0,2)*60+ +t.slice(3),hm=m=>{m=(m%1440+1440)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
 const span=x=>x.b?(min(x.b)-min(x.a)+1440)%1440:0;
+/* 구글 지도 링크만 받아요 (공유 링크, 검색·장소 주소) */
+const GM=/^https:\/\/(maps\.app\.goo\.gl|goo\.gl\/maps|(www\.)?google\.[a-z.]{2,8}\/maps|maps\.google\.[a-z.]{2,8})\/[^\s"'<>]{0,280}$/;
 const htm=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const keyOf=(n,x)=>n+':'+(x.ky||[x.id].flat()[0]||x.t);
 const opts=x=>[...(x.id?[x.id].flat():[]),...(x.f||[])];
@@ -15,7 +17,7 @@ let E=blank();
 const clean=o=>{
  const r=blank(),obj=v=>v&&typeof v==='object'?Object.entries(v):[],ok=k=>/^1[0-6]:.{1,60}$/.test(k);
  o=o&&typeof o==='object'?o:{};
- obj(o.own).slice(0,60).forEach(([k,v])=>{if(/^c[a-z0-9]{3,12}$/.test(k)&&v&&v.t)r.own[k]={t:String(v.t).slice(0,40),c:['eat','see','bath'].includes(v.c)?v.c:'see'}});
+ obj(o.own).slice(0,60).forEach(([k,v])=>{if(/^c[a-z0-9]{3,12}$/.test(k)&&v&&v.t){r.own[k]={t:String(v.t).slice(0,40),c:['eat','see','bath'].includes(v.c)?v.c:'see'};if(typeof v.u==='string'&&GM.test(v.u))r.own[k].u=v.u;if(typeof v.a==='string'&&v.a.trim())r.own[k].a=v.a.trim().slice(0,80)}});
  const has=id=>Object.hasOwn(r.own,id)||(Object.hasOwn(P,id)&&!P[id].own);
  obj(o.pick).forEach(([k,v])=>{if(ok(k)&&(v==='off'||has(v)))r.pick[k]=v});
  obj(o.at).forEach(([k,v])=>{if(ok(k)&&/^([01]\d|2[0-3]):[0-5]\d$/.test(v))r.at[k]=v});
@@ -76,7 +78,7 @@ const make=d0=>{
  return {...d0,s,off,p:s.filter(y=>y.id).map(y=>y.id)}};
 const build=()=>{
  Object.keys(P).forEach(k=>{if(P[k].own)delete P[k]});
- Object.entries(E.own).forEach(([k,v])=>{P[k]={own:1,c:v.c,g:'직접 추가',t:htm(v.t),ja:htm(v.t),q:v.t,st:'직접 추가',d:'직접 넣은 곳이에요.',y:null,src:[]};if(v.c==='bath')P[k].rooms=[]});
+ Object.entries(E.own).forEach(([k,v])=>{P[k]={own:1,c:v.c,g:'직접 추가',t:htm(v.t),ja:htm(v.t),q:v.a?v.t+' '+v.a:v.t,st:v.a?htm(v.a):'직접 추가',d:v.u?'직접 넣은 곳이에요. ‘구글 지도’를 누르면 붙여 넣은 링크로 열려요.':'직접 넣은 곳이에요.',y:null,src:[]};if(v.u)P[k].u=v.u;if(v.c==='bath')P[k].rooms=[]});
  BASE.forEach((d,i)=>{D[i]=make(d)})};
 const touched=n=>[E.pick,E.at,E.dur,E.memo].some(o=>Object.keys(o).some(k=>k.startsWith(n+':')))||E.add.some(a=>a.k.startsWith(n+':'));
 /* 쓰지 않게 된 직접 추가 장소는 지워요 */
@@ -85,7 +87,7 @@ const resetKey=k=>{delete E.pick[k];delete E.at[k];delete E.dur[k];delete E.memo
 const dropAdd=k=>{const a=E.add.find(x=>x.k===k);if(!a)return;E.add.forEach(x=>{if(x.after===k)x.after=a.after});E.add=E.add.filter(x=>x!==a);resetKey(k)};
 const resetDay=n=>{[E.pick,E.at,E.dur,E.memo].forEach(o=>Object.keys(o).forEach(k=>{if(k.startsWith(n+':'))delete o[k]}));E.add=E.add.filter(a=>!a.k.startsWith(n+':'))};
 const rid=()=>Math.random().toString(36).slice(2,9).padEnd(7,'0');
-const addOwn=(t,c)=>{const id='c'+rid();E.own[id]={t:t.trim().slice(0,40),c};return id};
+const addOwn=(t,c,u,a)=>{const id='c'+rid();E.own[id]={t:t.trim().slice(0,40),c};if(u&&GM.test(u))E.own[id].u=u;if(a&&a.trim())E.own[id].a=a.trim().slice(0,80);return id};
 const addTo=(n,id,after,go)=>E.add.push({k:`${n}:+${rid()}`,id,after,go:go?1:0});
 /* 장소가 들어갈 자리: 바꿔 고르는 자리(pick)이거나 뒤에 끼워 넣는 자리(add) */
 const slotFor=(id,n)=>{
