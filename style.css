@@ -36,7 +36,7 @@ main,#hero,#nav,#bar{position:relative;z-index:1}
 [data-theme=dark] #theme .sun{transform:translateY(-40px) rotate(-60deg);opacity:0}[data-theme=dark] #theme .moon{transform:none;opacity:1}
 
 /* 메뉴: 둥근 하단 바 */
-#nav{position:fixed;z-index:5;inset:auto 10px calc(10px + env(safe-area-inset-bottom)) 10px;display:grid;grid-template-columns:repeat(8,1fr);background:var(--navbg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:26px;padding:4px;box-shadow:0 10px 30px var(--shadow)}
+#nav{position:fixed;z-index:5;inset:auto 10px calc(10px + env(safe-area-inset-bottom)) 10px;display:grid;grid-template-columns:repeat(9,1fr);background:var(--navbg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:26px;padding:4px;box-shadow:0 10px 30px var(--shadow)}
 #nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:56px;font-size:12px;text-decoration:none;color:var(--sub);border-radius:20px}
 #nav [aria-current]{color:var(--on);background:var(--yel);font-weight:700}
 
@@ -158,7 +158,7 @@ dialog{border:0;padding:0;width:100%;max-width:700px;max-height:92dvh;margin:aut
 
 @media(min-width:900px){
  body{padding:70px 0 30px}
- #nav{inset:0 0 auto;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:0 max(4vw,calc(50vw - 560px));grid-template-columns:repeat(8,auto);justify-content:start;gap:4px;box-shadow:none;background:var(--glass)}
+ #nav{inset:0 0 auto;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:0 max(4vw,calc(50vw - 560px));grid-template-columns:repeat(9,auto);justify-content:start;gap:4px;box-shadow:none;background:var(--glass)}
  #nav a{flex-direction:row;gap:7px;padding:0 16px;font-size:16px;min-height:44px;margin:12px 0}
  #theme{position:fixed;top:12px;right:max(16px,calc(50vw - 580px))}
  .days{top:70px}#app{scroll-margin-top:70px}dialog{margin:auto;border-radius:24px}.nor{height:160px}
@@ -262,3 +262,23 @@ dialog{border:0;padding:0;width:100%;max-width:700px;max-height:92dvh;margin:aut
  .s-star circle{animation:tw 2.6s ease-in-out infinite}.s-star circle:nth-child(2n){animation-delay:-1.3s}.s-star circle:nth-child(3n){animation-delay:-.7s}@keyframes tw{50%{opacity:.3}}
  .score{animation:up .8s .3s cubic-bezier(.2,.8,.2,1) both}
 }
+
+/* 한눈에 */
+.ov{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:14px}
+.ovc{display:block;height:100%;background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:16px 18px 14px;text-decoration:none;color:var(--ink)}
+.ovc.td{border:2.5px solid var(--yel)}
+.oh{display:flex;align-items:baseline;gap:8px}.oh b{font:400 30px/1 var(--dis)}.oh span{font-weight:700;color:var(--sub)}
+.oh i{font-style:normal;align-self:center;background:var(--yel);color:#1c2a4a;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px}
+.oh em{margin-left:auto;font-size:13px;font-weight:700;color:var(--acc)}
+.oa{font-weight:700;margin:6px 0 8px}
+.ovc ul li{display:grid;grid-template-columns:46px 1fr;gap:8px;padding:6px 0;border-top:1px dashed var(--line);font-size:15px;line-height:1.45}
+.ovc time{font-variant-numeric:tabular-nums;color:var(--sub);font-weight:600}
+.ovc ul span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;background:var(--see);vertical-align:1px}
+.ovc ul .bath span::before{background:var(--bath)}
+.ovc small{font:400 11px/1 var(--dis);background:var(--yel);color:#1c2a4a;padding:3px 7px 2px;border-radius:999px;margin-left:3px;vertical-align:2px;white-space:nowrap}
+.of{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;margin-top:8px;padding-top:10px;border-top:1px solid var(--line);font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums}
+.vh .lg{margin-top:10px}
+@media(prefers-reduced-motion:no-preference){.ovc{transition:transform .2s}.ovc:hover{transform:translateY(-3px)}}
+@media(max-width:420px){#nav a{font-size:11px;letter-spacing:-.04em}}
+.mbrand{display:none}
+@media(max-width:899px){body.nh .mbrand{display:flex;position:absolute;z-index:2;top:20px;left:16px;align-items:center;gap:7px;font:400 20px/1 var(--dis);color:var(--ink);text-decoration:none}.mbrand svg{width:34px;height:29px}body.nh #app{padding-top:74px}}

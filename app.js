@@ -13,10 +13,10 @@ const plan2=(R,need)=>{const first=Math.min(need,10000);if(need<=first)return `1
  const i=R.findIndex(r=>r[2]>first*.9),d=R[Math.max(0,i-1)][0];return `10일 공항에서 ${yen(first)}을 넣고, ${i>0?`1/${d.n} ${d.w} 밤 숙소에 들어가기 전 역 발매기에서`:'중간에'} ${yen(need-first)}을 더 넣으면 돼요.`};
 const suica=()=>{const t=fareAll(),need=Math.ceil(t.s*1.1/1000)*1000;let run=0;const R=D.map(d=>{run+=fare(d).s;return [d,fare(d).s,run]});
  return `<div class="sui"><p class="m">파스모에 넣을 돈</p><b>${yen(need)}</b><p>전철·버스 예상 ${yen(t.s)}에 길을 바꾸거나 더 타는 몫으로 10%를 더했어요.${t.c?` 택시 ${yen(t.c)}은 따로예요.`:''}${t.u?` 요금을 모르는 구간이 ${t.u}개 있어요.`:''}</p><p class="tip">파스모 잔액은 최대 2만 엔까지 들어가요. ${plan2(R,need)} 편의점이나 코인로커에도 파스모를 쓸 거라면 그만큼 더 넣으세요.</p><ol class="run">${R.map(([d,f,c])=>`<li><span>1/${d.n} ${d.w}</span><i>${yen(f)}</i><small>누적 ${yen(c)}</small><s style="--w:${(c/Math.max(t.s,1)*100).toFixed(1)}%"></s></li>`).join('')}</ol></div>`};
-const I={plan:'M5 5h14v15H5zM5 10h14M9 3v4M15 3v4',sauna:'M8 3c-2 3 2 4 0 7M12 3c-2 3 2 4 0 7M16 3c-2 3 2 4 0 7M4 14h16M6 14l1 6h10l1-6',food:'M7 3v7a2 2 0 0 0 4 0V3M9 12v9M17 3c-2 1-3 4-3 7h3zv18',see:'M5 9h14l-1 11H6zM9 9V7a3 3 0 0 1 6 0v2',wx:'M7 18h10a4 4 0 0 0 0-8 6 6 0 0 0-11-1 4.500 4.500 0 0 0 1 9z',move:'M6 4h12v12H6zM6 10h12M9 20l1.500-4M15 20l-1.500-4',cost:'M12 12v8M8 13h8M8 16.500h8M7 4l5 8 5-8',plus:'M12 5v14M5 12h14',prep:'M6 4h12v17H6zM9 2h6v4H9zM9 11h6M9 15h6',go:'M9 5l7 7-7 7'};
+const I={all:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',plan:'M5 5h14v15H5zM5 10h14M9 3v4M15 3v4',sauna:'M8 3c-2 3 2 4 0 7M12 3c-2 3 2 4 0 7M16 3c-2 3 2 4 0 7M4 14h16M6 14l1 6h10l1-6',food:'M7 3v7a2 2 0 0 0 4 0V3M9 12v9M17 3c-2 1-3 4-3 7h3zv18',see:'M5 9h14l-1 11H6zM9 9V7a3 3 0 0 1 6 0v2',wx:'M7 18h10a4 4 0 0 0 0-8 6 6 0 0 0-11-1 4.500 4.500 0 0 0 1 9z',move:'M6 4h12v12H6zM6 10h12M9 20l1.500-4M15 20l-1.500-4',cost:'M12 12v8M8 13h8M8 16.500h8M7 4l5 8 5-8',plus:'M12 5v14M5 12h14',prep:'M6 4h12v17H6zM9 2h6v4H9zM9 11h6M9 15h6',go:'M9 5l7 7-7 7'};
 const dk=c=>`<svg class="dk${c?' '+c:''}" aria-hidden="true"><use href="#duck"/></svg>`;
 const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${I[n]}"/></svg>`;
-const T=[['plan','일정'],['sauna','사우나'],['food','식당'],['see','구경'],['wx','날씨'],['move','이동'],['cost','경비'],['prep','준비']];
+const T=[['all','한눈에'],['plan','일정'],['sauna','사우나'],['food','식당'],['see','구경'],['wx','날씨'],['move','이동'],['cost','경비'],['prep','준비']];
 const CN={bath:'사우나·목욕탕',eat:'식당',see:'구경·쇼핑'};
 const ids=d=>d.p.flat(),inPlan=id=>D.find(d=>ids(d).includes(id)),dayOf=id=>inPlan(id)||D.find(d=>d.n===P[id].dn);
 const q=id=>P[id].q||P[id].ja,map=id=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q(id));
@@ -26,7 +26,7 @@ const one=x=>[x.id].flat()[0],name=x=>x.id?P[one(x)].t:x.t,where=x=>x?x.id?q(one
 const leg=(d,i)=>{const x=d.s[i],p=d.s.slice(0,i).reverse().find(y=>!y.mv),n=d.s.slice(i+1).find(y=>!y.mv);return {x,from:x.from||(x.first?HOME:where(p)),to:x.to||(x.last?HOME:where(n)),fn:x.from?'':p?name(p):'숙소',tn:x.to?'':x.last?'숙소':n?name(n):''}};
 
 const jst=t=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo'}).format(t),tokyo=jst(Date.now()),isTrip=tokyo>='2027-01-10'&&tokyo<='2027-01-16';
-let tab='plan',day=isTrip?+tokyo.slice(8):10;const fil={};
+let tab='all',day=isTrip?+tokyo.slice(8):10;const fil={};
 const tags=p=>p.cover?'<span class="k tt">타투 크기 제한</span>':p.ok?`<span class="k to">${p.tn||'타투 가능'}</span>`:p.ask?'<span class="k">타투 확인 필요</span>':'';
 /* 고르기 버튼 */
 const actBtn=(id,s)=>{
@@ -87,6 +87,11 @@ const list=(c,h,s,fs)=>{
  return `<header class="vh"><h1>${h}</h1><p>${s}</p></header>${chips(fs)}<div class="grid">${L.map(card).join('')}</div>`};
 const amt=id=>id in B.amt?B.amt[id]:P[id].y;
 const V={
+/* 한눈에: 날마다 큰 곳(입수·구경·산책)만 모아 일주일을 한 장에 */
+all(){dives();const td=isTrip?+tokyo.slice(8):0;
+ return `<div class="vh"><h1>한눈에 보는 7일</h1><p>날마다 꼭 들르는 곳만 모았어요. 누르면 그날 시간표로 가요.</p><p class="lg"><span class="bath">입수</span><span class="see">구경 · 산책</span></p></div><ol class="ov">${D.map((d,i)=>{
+  const s=d.s.filter(x=>!x.mv),big=s.filter(x=>x.id?['bath','see'].includes(P[one(x)].c):x.k==='산책'),nb=s.filter(x=>x.id&&P[one(x)].c==='bath').length,f=fare(d),now=d.n===td;
+  return `<li><a href="#d${d.n}" class="ovc${now?' td':''}"><div class="oh"><b>1/${d.n}</b><span>${d.w}</span>${now?'<i>오늘</i>':''}<em>${i+1}일차</em></div><p class="oa">${d.a}</p><ul>${big.map(x=>`<li class="${x.id?P[one(x)].c:'see'}"><time>${x.a}</time><span>${name(x)}${x.id&&DV[x.key]?` <small>입수 ${DV[x.key]}</small>`:''}</span></li>`).join('')}</ul><p class="of"><span>${d.s[0].a} – ${d.s.at(-1).b}</span><span>입수 ${nb}곳 · 교통비 ${yen(f.s)}</span></p></a></li>`}).join('')}</ol>`},
 plan(){const d=D.find(x=>x.n===day),w=wxOf(d.n,d.c[0]),tot=dives(),i=D.indexOf(d);
  return dayTabs()+`<div class="dh"><p class="ep">오리입수일지 도쿄편 ${i+1}일차 · 총 ${tot}번 입수 중</p><h2>1/${d.n} <em>${d.w}</em></h2><b>${d.a}</b></div><div class="say">${dk()}<p>${d.l}</p></div><a class="wl" href="#wx"><b>${CITY[d.c[0]][0]} ${w.b}</b><span>${w.s}</span></a>${glance(d)}<div class="tlw"><span class="tlp" aria-hidden="true"></span><ol class="tl">${d.s.map((x,i)=>item(d,x,i)).join('')}</ol></div>${d.off.length?`<div class="offs"><h2>뺀 일정</h2>${d.off.map(o=>`<div><span>${o.t}</span><button class="pk" data-do="back" data-k="${htm(o.k)}" aria-label="${o.t} 다시 넣기">다시 넣기</button></div>`).join('')}</div>`:''}<div class="act"><button class="btn s" data-do="new">일정 추가</button>${touched(d.n)?'<button class="btn" data-do="reset">이날 처음대로</button>':''}<button class="btn" data-do="share">다른 기기로 옮기기</button></div><p class="note">‘수정’에서 시각과 머무는 시간, 장소를 바꾸면 뒤 일정이 함께 움직여요. 바꾼 내용은 이 기기에만 저장돼요.</p><p class="note">이동시간은 구글 지도 조회값에 여유를 더한 계획값이에요. 숙소를 오가는 시간은 하마마쓰초역 기준이에요.</p>`},
 sauna:()=>list('bath','사우나·목욕탕','여성 쪽 시설을 기준으로 정리했어요. 누르면 사우나실과 냉탕, 주의할 점이 나와요.',[['','전체'],['am','아침부터'],['ok','타투 가능'],['cover','타투 크기 제한'],['ask','타투 확인 필요']]),
@@ -180,7 +185,7 @@ const motion=()=>{
  $('#nav').classList.toggle('bump',go);if(!go)return;
  const app=$('#app');app.style.setProperty('--sx',sx+'px');sx=0;
  io=new IntersectionObserver(es=>{let n=0;es.forEach(e=>{if(!e.isIntersecting)return;e.target.style.setProperty('--d',Math.min(n++,8)*55+'ms');e.target.classList.add('shown');io.unobserve(e.target)})},{rootMargin:'0px 0px -6% 0px'});
- app.querySelectorAll('.dh,.dh+p,.say,.wl,.gl,.tl>li,.card,.wx>li,.todo,.todo li,.leg,.mny,.h2,.vh,.tot,.offs,.act,.chips,.sui,.run li,.fsum').forEach(el=>{el.classList.add('rv');io.observe(el)})};
+ app.querySelectorAll('.ov>li,.dh,.dh+p,.say,.wl,.gl,.tl>li,.card,.wx>li,.todo,.todo li,.leg,.mny,.h2,.vh,.tot,.offs,.act,.chips,.sui,.run li,.fsum').forEach(el=>{el.classList.add('rv');io.observe(el)})};
 /* 스크롤: 히어로 그림은 천천히, 시간표 선은 읽은 만큼 채워요 */
 let tick=0;
 const onScroll=()=>{if(tick)return;tick=requestAnimationFrame(()=>{tick=0;const y=scrollY;
@@ -190,11 +195,11 @@ addEventListener('scroll',onScroll,{passive:true});
 addEventListener('resize',onScroll);
 const score=()=>{const f=fareAll();$('#score').innerHTML=`<div><dt>여행</dt><dd>${D.length}<small>일</small></dd></div><div><dt>입수</dt><dd>${dives()}<small>번</small></dd></div><div><dt>교통비</dt><dd>${f.s.toLocaleString()}<small>엔</small></dd></div>`};
 $('#go').addEventListener('click',()=>$('#app').scrollIntoView({behavior:RM.matches?'auto':'smooth'}));
-const draw=()=>{$('#hero').hidden=tab!=='plan';if(tab==='plan')score();$('#nav').innerHTML=T.map(([k,t])=>`<a href="#${k}" ${k===tab?'aria-current="page"':''}>${ic(k)}${t}</a>`).join('');$('#app').innerHTML=V[tab]()+'<p class="sig">'+dk()+'오리입수일지 · 오늘도 잘 담가졌습니다!</p>'+(isTrip&&tab==='plan'&&day===+tokyo.slice(8)?'<button id="nowb" class="nowb" hidden>지금 일정으로</button>':'');total();motion();onScroll()};
+const draw=()=>{$('#hero').hidden=tab!=='all';document.body.classList.toggle('nh',tab!=='all');if(tab==='all')score();$('#nav').innerHTML=T.map(([k,t])=>`<a href="#${k}" ${k===tab?'aria-current="page"':''}>${ic(k)}${t}</a>`).join('');$('#app').innerHTML=V[tab]()+'<p class="sig">'+dk()+'오리입수일지 · 오늘도 잘 담가졌습니다!</p>'+(isTrip&&tab==='plan'&&day===+tokyo.slice(8)?'<button id="nowb" class="nowb" hidden>지금 일정으로</button>':'');total();motion();onScroll()};
 let first=true;
 const route=()=>{readLink();let [t,id]=location.hash.slice(1).split('/');
  let dn=0;if(/^d1[0-6]$/.test(t)){dn=+t.slice(1)!==day;day=+t.slice(1);t='plan'}
- if(!Object.hasOwn(V,t))t='plan';
+ if(!Object.hasOwn(V,t))t='all';
  if(t!==tab||first||dn){tab=t;anim=true;draw();if(!first)scrollTo(0,0)}first=false;
  if(id&&Object.hasOwn(P,id))sheet(id);else if($('#sheet').open&&!ed)$('#sheet').close()};
 addEventListener('hashchange',route);
