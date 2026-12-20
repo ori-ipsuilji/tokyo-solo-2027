@@ -3,12 +3,15 @@ const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'
 const CN={bath:'목욕탕·사우나',eat:'맛집',see:'구경'},F=[['','전체'],['bath','입수'],['eat','맛집'],['see','구경']];
 const map=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
 let f='';
+/* 열 때마다 순서를 섞어요 */
+const L=S.list.slice();for(let i=L.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[L[i],L[j]]=[L[j],L[i]]}
+const G=[['bath','목욕탕·사우나'],['eat','맛집'],['see','구경·산책']];
 const cat=x=>x.id?S.spots[x.id].c:'see';
 const draw=()=>{
- $('#app').innerHTML=`<div class="vh"><h1>날마다 들르는 곳</h1><p>일주일 동안 들르는 목욕탕과 맛집, 구경거리예요. 하루 안에서는 종류별로 묶었어요. 이름을 누르면 영업시간과 지도를 볼 수 있어요.</p></div>
+ $('#app').innerHTML=`<div class="vh"><h1>들르는 곳 모아 보기</h1><p>목욕탕과 맛집, 구경거리를 종류별로 모았어요. 순서는 열 때마다 섞여요. 이름을 누르면 영업시간과 지도를 볼 수 있어요.</p></div>
  <div class="chips" role="group" aria-label="골라 보기">${F.map(([v,t])=>`<button data-f="${v}" aria-pressed="${f===v}">${t}</button>`).join('')}</div>
- <ol class="ov">${S.days.map(d=>{const L=d.L.filter(x=>!f||cat(x)===f);return L.length?`<li><div class="ovc"><div class="oh"><b>${d.n}일차</b></div><p class="oa">${esc(d.a)}</p><ul>${L.map(x=>{const p=x.id&&S.spots[x.id];return `<li class="${cat(x)}">${p?`<button class="sp" data-id="${x.id}"><span>${esc(p.t)}</span><i>${CN[p.c]}${p.st?' · '+esc(p.st):''}</i></button>`:`<a class="sp" href="${map(x.q||x.t)}" target="_blank" rel="noopener"><span>${esc(x.t)}</span><i>산책 · 지도 열기 ↗</i></a>`}</li>`}).join('')}</ul></div></li>`:''}).join('')}</ol>
- <p class="note">계획한 일정이라 현지에서 바뀔 수 있어요. 영업시간과 요금은 2026년 12월에 확인한 정보예요. 가기 전에 공식 안내를 한 번 더 확인하세요.</p>
+ <ol class="ov">${G.filter(g=>!f||g[0]===f).map(([c,h])=>{const M=L.filter(x=>cat(x)===c);return `<li><div class="ovc"><div class="oh"><b>${h}</b><em>${M.length}곳</em></div><ul>${M.map(x=>{const p=x.id&&S.spots[x.id];return `<li class="${c}">${p?`<button class="sp" data-id="${x.id}"><span>${esc(p.t)}</span><i>${p.st?esc(p.st):CN[p.c]}</i></button>`:`<a class="sp" href="${map(x.q||x.t)}" target="_blank" rel="noopener"><span>${esc(x.t)}</span><i>산책 · 지도 열기 ↗</i></a>`}</li>`}).join('')}</ul></div></li>`}).join('')}</ol>
+ <p class="note">계획이라 현지에서 바뀔 수 있어요. 영업시간과 요금은 2026년 12월에 확인한 정보예요. 가기 전에 공식 안내를 한 번 더 확인하세요.</p>
  <p class="sig"><svg class="dk"><use href="#duck"/></svg>오리입수일지 · 오늘도 잘 담가졌습니다!</p>`};
 const sheet=id=>{const p=S.spots[id];
  $('#sb').innerHTML=`<div class="nor ${p.c}" aria-hidden="true"><svg class="dk"><use href="#duck"/></svg><small>${CN[p.c]}</small><span lang="ja">${esc(p.ja||p.t)}</span></div><div class="db"><p class="m">${CN[p.c]}</p><h2>${esc(p.t)}</h2>${p.s?`<p>${esc(p.s)}</p>`:''}${p.warn?`<p class="al">${esc(p.warn)}</p>`:''}${p.d?`<p>${esc(p.d)}</p>`:''}<dl class="kv">${[['시간',p.h],['요금',p.fee],['역',p.st],['타투',p.c==='bath'?p.tat:'']].filter(x=>x[1]).map(x=>`<div><dt>${x[0]}</dt><dd>${esc(x[1])}</dd></div>`).join('')}</dl>${p.rooms&&p.rooms.length?`<h3>시설 구성</h3><dl class="kv rm">${p.rooms.map(r=>`<div><dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join('')}</dl>`:''}${p.menu?`<h3>메뉴</h3><ul>${p.menu.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${p.tips?`<h3>알아 둘 것</h3><ul>${p.tips.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}<div class="act"><a class="btn s" target="_blank" rel="noopener" href="${map(p.q)}">구글 지도</a></div>${p.src?`<p class="note">자료: ${p.src.map(s=>`<a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a>`).join(' · ')}</p>`:''}</div>`;

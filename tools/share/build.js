@@ -32,6 +32,9 @@ D.forEach((d,i)=>{const L=[];
  S.days.push({n:i+1,a:d.a.split(' · ').filter(a=>!/나리타/.test(a)).sort((a,b)=>a.localeCompare(b,'ko')).join(' · '),L:M})});
 /* 빠진 곳의 자세한 정보도 남기지 않아요 */
 Object.keys(S.spots).forEach(id=>{if(!S.days.some(d=>d.L.some(x=>x.id===id)))delete S.spots[id]});
+/* 날짜도 모르게: 날마다 나눈 것을 풀어 한 목록으로 (순서는 페이지를 열 때마다 섞어요) */
+S.list=[];S.days.forEach(d=>d.L.forEach(x=>{if(!S.list.some(y=>x.id?y.id===x.id:y.t===x.t))S.list.push(x)}));
+S.list.sort((x,y)=>(x.id||x.t).localeCompare(y.id||y.t));delete S.days;
 
 /* 마지막 확인: 시각(오전·오후 일정), 날짜, 숙소가 남아 있으면 멈춰요 */
 const json=JSON.stringify(S);
@@ -68,8 +71,8 @@ ${duck}
 ${scene}
 <div class="in">
 <p class="brand up"><svg><use href="#duck"/></svg>오리입수일지</p>
-<h1 class="up">도쿄 7일,<br>어디서 담글까?</h1>
-<p class="lead up u2">오리입수일지가 일주일 동안 들르는 목욕탕과 맛집, 구경거리를 모았어요. 누르면 자세한 정보와 구글 지도가 나와요.</p>
+<h1 class="up">도쿄에서<br>어디서 담글까?</h1>
+<p class="lead up u2">오리입수일지가 도쿄 여행에서 들르는 목욕탕과 맛집, 구경거리를 모았어요. 누르면 자세한 정보와 구글 지도가 나와요.</p>
 <p class="hbs up u2"><button class="hb main" id="go" type="button">리스트 보기 <svg class="ic" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><a class="hb yz" href="https://www.instagram.com/ori.ipsuilji/" target="_blank" rel="noopener">@ori.ipsuilji</a></p>
 </div>
 </div>
@@ -88,4 +91,4 @@ fs.writeFileSync(path.join(OUT,'data.js'),'/* tools/share/build.js로 만든 파
 fs.copyFileSync(path.join(ROOT,'style.css'),path.join(OUT,'style.css'));
 ['share.js','share.css'].forEach(f=>fs.copyFileSync(path.join(__dirname,f),path.join(OUT,f)));
 if(!fs.existsSync(path.join(OUT,'README.md')))fs.writeFileSync(path.join(OUT,'README.md'),'# 오리입수일지 도쿄편 · 입수 리스트\n\n팔로워 공유용 페이지예요. 원본 일정 저장소의 `tools/share/build.js`로 만들어요. 여기 파일은 직접 고치지 말고 다시 만들어 주세요.\n');
-console.log('만들었어요:',OUT,'· 날',S.days.length,'· 장소',Object.keys(S.spots).length);
+console.log('만들었어요:',OUT,'· 목록',S.list.length,'· 장소',Object.keys(S.spots).length);
