@@ -11,7 +11,7 @@ const {D,P}=vm.runInNewContext(src+'\n;({D,P})');
 /* 숙소 위치나 날짜를 짐작할 수 있는 말은 빼요 */
 const BAD=/숙소|체크인|하마마쓰초|다이몬|浜松町|大門|1월\s*\d|1\/1[0-6]|1[0-6]일[은에는도]|(일|월|화|수|목|금|토)요일에 (가|들러)/;
 /* 일정에 맞춘 말(이날, 몇 시에 나와요 같은)은 그 문장만 빼요 */
-const PLAN=/이날|인 (월|화|수|목|금|토|일)요일|(월|화|수|목|금|토|일)요일의 여성|토요일은 괜찮|에 나와요|에 나오면|자리를 잡으세요|정하지 않았|버스에 맞춰|내려와/;
+const PLAN=/이날|인 (월|화|수|목|금|토|일)요일|(월|화|수|목|금|토|일)요일의 여성|토요일은 괜찮|에 나와요|에 나오면|자리를 잡으세요|정하지 않았|버스에 맞춰|내려와|부터 들어가면|만 있어도/;
 const trim=s=>s.split(/(?<=[.요])\s+/).filter(x=>!PLAN.test(x)).join(' ').trim();
 const ok=s=>typeof s==='string'&&s&&!BAD.test(s)&&!!trim(s);
 const near=p=>[p.st,p.q,p.ja,p.t].some(s=>typeof s==='string'&&/다이몬|하마마쓰초|大門|浜松町/.test(s));
@@ -26,7 +26,12 @@ D.forEach((d,i)=>{const L=[];
  d.s.forEach(x=>{if(x.mv)return;
   if(x.id)[x.id].flat().slice(0,1).forEach(id=>{const k=spot(id);if(k&&!L.some(z=>z.id===k))L.push({id:k})});
   else if(x.k==='산책'&&ok(x.t))L.push({t:x.t,q:x.q})});
- S.days.push({n:i+1,a:d.a.split(' · ').filter(a=>!/나리타/.test(a)).join(' · '),L})});
+ /* 하루 안의 순서와 때를 알 수 없게: 밤·낮·일몰 같은 때가 드러나는 곳은 빼고, 갈 순서 대신 종류별·이름순으로 */
+ const W=/밤|낮|아침|저녁|일몰|새벽|야경|만찬/,O={bath:0,eat:1,see:2};
+ const M=L.filter(x=>!W.test(x.id?S.spots[x.id].t:x.t)).sort((x,y)=>{const a=x.id?S.spots[x.id]:{c:'see',t:x.t},b=y.id?S.spots[y.id]:{c:'see',t:y.t};return O[a.c]-O[b.c]||a.t.localeCompare(b.t,'ko')});
+ S.days.push({n:i+1,a:d.a.split(' · ').filter(a=>!/나리타/.test(a)).sort((a,b)=>a.localeCompare(b,'ko')).join(' · '),L:M})});
+/* 빠진 곳의 자세한 정보도 남기지 않아요 */
+Object.keys(S.spots).forEach(id=>{if(!S.days.some(d=>d.L.some(x=>x.id===id)))delete S.spots[id]});
 
 /* 마지막 확인: 시각(오전·오후 일정), 날짜, 숙소가 남아 있으면 멈춰요 */
 const json=JSON.stringify(S);
