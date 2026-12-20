@@ -1,0 +1,9 @@
+/* 공유용 페이지에만 쓰는 모양 (나머지는 원래 사이트 style.css) */
+body{padding-bottom:40px}
+#theme{position:absolute}
+.sp{display:flex;flex-direction:column;align-items:flex-start;width:100%;min-height:44px;padding:2px 0;text-align:left;color:inherit;text-decoration:none}
+.sp i{font-style:normal;font-size:13px;color:var(--sub);margin-left:16px}
+.ovc ul li{grid-template-columns:1fr}
+.ovc:hover{transform:none}
+.sp:hover span{text-decoration:underline;text-underline-offset:3px}
+@media(min-width:900px){body{padding-top:0}#theme{position:absolute;top:18px}}
