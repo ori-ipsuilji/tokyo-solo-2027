@@ -292,3 +292,6 @@ dialog{border:0;padding:0;width:100%;max-width:700px;max-height:92dvh;margin:aut
 .ownb{margin-top:12px;border-style:dashed}
 .ownt{margin:-4px 0 16px}
 .nd{display:flex;gap:6px;overflow-x:auto;margin:10px 0 4px;padding-bottom:4px}.nd button{flex:none;min-height:38px;padding:0 12px;border-radius:19px;border:1px solid var(--line);background:var(--bg2);font-size:14px}.nd [aria-pressed=true]{background:var(--ink);color:var(--bg2);border-color:var(--ink)}
+.pub p{color:var(--sub);margin:4px 0 12px}.pubs{margin:12px 0 0 20px;padding:0}.pubs li{padding:4px 0;list-style:decimal}
+.pubt{display:block;margin-top:6px;min-height:120px;padding:10px 12px;font:13px/1.5 ui-monospace,monospace;resize:vertical}
+.pubs li{padding-left:4px!important}.pubs li::before{content:none!important}

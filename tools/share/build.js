@@ -2,11 +2,15 @@
    node tools/share/build.js <내보낼 폴더>
    plan.js·data.js·food.js의 기본 일정에서 '어디 가는지'만 뽑아요.
    날짜·요일·시각·이동·숙소 근처·예약할 것·경비·메모는 넣지 않아요.
-   (이 기기에서 고친 일정은 브라우저에만 있어서 사본에 들어가지 않아요) */
+   share-edits.json이 있으면 사이트에서 고른 식당·바꾼 곳·뺀 일정·넣은 곳도 반영해요
+   (사이트 '준비' 탭의 ‘공유본에 반영하기’로 만드는 파일. 시각·메모는 들어 있지 않아요) */
 const fs=require('fs'),path=require('path'),vm=require('vm');
 const ROOT=path.join(__dirname,'..','..'),OUT=path.resolve(process.argv[2]||path.join(ROOT,'..','tokyo-share'));
-const src=['data.js','food.js','plan.js'].map(f=>fs.readFileSync(path.join(ROOT,f),'utf8')).join('\n');
-const {D,P}=vm.runInNewContext(src+'\n;({D,P})');
+const src=['data.js','food.js','plan.js','edit.js'].map(f=>fs.readFileSync(path.join(ROOT,f),'utf8')).join('\n');
+const EF=path.join(ROOT,'share-edits.json');let ed=null;
+try{if(fs.existsSync(EF)){const o=JSON.parse(fs.readFileSync(EF,'utf8'));ed=JSON.stringify({pick:o.pick||{},add:o.add||[],own:o.own||{}})}}catch(e){console.error('share-edits.json을 읽지 못해서 기본 일정으로 만들어요:',e.message)}
+const ctx={localStorage:{getItem:()=>ed,setItem(){}},btoa:s=>Buffer.from(s,'binary').toString('base64'),atob:s=>Buffer.from(s,'base64').toString('binary')};
+const {D,P}=vm.runInNewContext(src+'\n;({D,P})',ctx);
 
 /* 숙소 위치나 날짜를 짐작할 수 있는 말은 빼요 */
 const BAD=/숙소|체크인|하마마쓰초|다이몬|浜松町|大門|1월\s*\d|1\/1[0-6]|1[0-6]일[은에는도]|(일|월|화|수|목|금|토)요일에 (가|들러)/;
@@ -14,13 +18,15 @@ const BAD=/숙소|체크인|하마마쓰초|다이몬|浜松町|大門|1월\s*\d
 const PLAN=/이날|인 (월|화|수|목|금|토|일)요일|(월|화|수|목|금|토|일)요일의 여성|토요일은 괜찮|에 나와요|에 나오면|자리를 잡으세요|정하지 않았|버스에 맞춰|내려와|부터 들어가면|만 있어도/;
 const trim=s=>s.split(/(?<=[.요])\s+/).filter(x=>!PLAN.test(x)).join(' ').trim();
 const ok=s=>typeof s==='string'&&s&&!BAD.test(s)&&!!trim(s);
-const near=p=>[p.st,p.q,p.ja,p.t].some(s=>typeof s==='string'&&/다이몬|하마마쓰초|大門|浜松町/.test(s));
+const near=p=>[p.st,p.q,p.ja,p.t].some(s=>typeof s==='string'&&/다이몬|하마마쓰초|大門|浜松町|hamamatsu|daimon/i.test(s));
 
 const S={days:[],spots:{}};
 const keep=['c','g','t','s','ja','st','h','fee','d','tat','ok','rooms','menu','warn'];
+/* 직접 넣은 곳은 사이트에서 글자를 바꿔 두어서(&#38; 같은) 원래 글자로 되돌려요. 화면에 넣을 때 다시 안전하게 바꿔요 */
+const un=v=>typeof v==='string'?v.replace(/&#(\d+);/g,(m,n)=>String.fromCharCode(+n)):Array.isArray(v)?v.map(un):v;
 const spot=id=>{const p=P[id];if(!p||near(p))return null;
- if(!S.spots[id]){const o={};keep.forEach(k=>{const v=p[k];if(v==null)return;if(typeof v==='string'){if(ok(v))o[k]=trim(v)}else if(Array.isArray(v)){const a=v.filter(x=>Array.isArray(x)?x.every(ok):ok(x));if(a.length)o[k]=a}else o[k]=v});
-  o.q=p.q||p.ja;const t=(p.tips||[]).filter(ok).map(trim);if(t.length)o.tips=t;const r=(p.src||[]).filter(x=>/^https:\/\//.test(x[1]));if(r.length)o.src=r;S.spots[id]=o}
+ if(!S.spots[id]){const o={};keep.forEach(k=>{const v=un(p[k]);if(v==null)return;if(typeof v==='string'){if(ok(v))o[k]=trim(v)}else if(Array.isArray(v)){const a=v.filter(x=>Array.isArray(x)?x.every(ok):ok(x));if(a.length)o[k]=a}else o[k]=v});
+  if(p.own){delete o.d;delete o.g}o.q=un(p.q||p.ja);if(p.u&&/^https:\/\/(maps\.app\.goo\.gl|goo\.gl\/maps|(www\.)?google\.[a-z.]{2,8}\/maps|maps\.google\.[a-z.]{2,8})\//.test(p.u))o.u=p.u;const t=(p.tips||[]).filter(ok).map(trim);if(t.length)o.tips=t;const r=(p.src||[]).filter(x=>/^https:\/\//.test(x[1]));if(r.length)o.src=r;S.spots[id]=o}
  return id};
 D.forEach((d,i)=>{const L=[];
  d.s.forEach(x=>{if(x.mv)return;
