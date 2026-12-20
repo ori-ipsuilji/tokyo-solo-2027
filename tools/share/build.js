@@ -61,7 +61,7 @@ const html=`<!DOCTYPE html>
 <script>try{var s=localStorage.getItem("ori-share-theme"),t=s||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="light"}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>오리입수일지 도쿄편 · 입수 리스트</title>
-<meta name="description" content="오리입수일지가 도쿄 7일 동안 들르는 목욕탕, 맛집, 구경거리">
+<meta name="description" content="김오리가 도쿄 7일 동안 들르는 목욕탕, 맛집, 구경거리">
 <meta property="og:title" content="오리입수일지 도쿄편 · 입수 리스트">
 <meta property="og:description" content="도쿄 7일 동안 들르는 목욕탕 ${nb}곳과 맛집, 구경거리">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><text x='32' y='48' font-size='44' text-anchor='middle'>🐥</text></svg>">
@@ -78,7 +78,7 @@ ${scene}
 <div class="in">
 <p class="brand up"><svg><use href="#duck"/></svg>오리입수일지</p>
 <h1 class="up">도쿄에서<br>어디서 담글까?</h1>
-<p class="lead up u2">오리입수일지가 도쿄 여행에서 들르는 목욕탕과 맛집, 구경거리를 모았어요. 누르면 자세한 정보와 구글 지도가 나와요.</p>
+<p class="lead up u2">김오리가 도쿄 여행에서 들르는 목욕탕과 맛집, 구경거리를 모았어요. 누르면 자세한 정보와 구글 지도가 나와요.</p>
 <p class="hbs up u2"><button class="hb main" id="go" type="button">리스트 보기 <svg class="ic" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><a class="hb yz" href="https://www.instagram.com/ori.ipsuilji/" target="_blank" rel="noopener">@ori.ipsuilji</a></p>
 </div>
 </div>

@@ -211,7 +211,7 @@ addEventListener('scroll',onScroll,{passive:true});
 addEventListener('resize',onScroll);
 const score=()=>{const f=fareAll();$('#score').innerHTML=`<div><dt>여행</dt><dd>${D.length}<small>일</small></dd></div><div><dt>입수</dt><dd>${dives()}<small>번</small></dd></div><div><dt>교통비</dt><dd>${f.s.toLocaleString()}<small>엔</small></dd></div>`};
 $('#go').addEventListener('click',()=>$('#app').scrollIntoView({behavior:RM.matches?'auto':'smooth'}));
-const draw=()=>{$('#hero').hidden=tab!=='all';document.body.classList.toggle('nh',tab!=='all');if(tab==='all')score();$('#nav').innerHTML=T.map(([k,t])=>`<a href="#${k}" ${k===tab?'aria-current="page"':''}>${ic(k)}${t}</a>`).join('');$('#app').innerHTML=V[tab]()+'<p class="sig">'+dk()+'오리입수일지 · 오늘도 잘 담가졌습니다!</p>'+(isTrip&&tab==='plan'&&day===+tokyo.slice(8)?'<button id="nowb" class="nowb" hidden>지금 일정으로</button>':'');total();motion();onScroll()};
+const draw=()=>{$('#hero').hidden=tab!=='all';document.body.classList.toggle('nh',tab!=='all');if(tab==='all')score();$('#nav').innerHTML=T.map(([k,t])=>`<a href="#${k}" ${k===tab?'aria-current="page"':''}>${ic(k)}${t}</a>`).join('');$('#app').innerHTML=V[tab]()+'<p class="sig">'+dk()+'김오리 · 오늘도 잘 담가졌습니다!</p>'+(isTrip&&tab==='plan'&&day===+tokyo.slice(8)?'<button id="nowb" class="nowb" hidden>지금 일정으로</button>':'');total();motion();onScroll()};
 let first=true;
 const route=()=>{readLink();let [t,id]=location.hash.slice(1).split('/');
  let dn=0;if(/^d1[0-6]$/.test(t)){dn=+t.slice(1)!==day;day=+t.slice(1);t='plan'}
